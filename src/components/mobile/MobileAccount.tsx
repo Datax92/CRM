@@ -60,6 +60,7 @@ const I = {
   sheet: "M4 19h16M7 16V9M12 16V5M17 16v-4",
   folder: "M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3ZM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
   megaphone: "M4 11v3l12 5V6L4 11ZM16 9a3 3 0 0 1 0 6M6 14v5h3v-4",
+  chat: "M4 20l1.5-4A8 8 0 1 1 9 19.5L4 20Z",
   sliders: "M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4",
   wallet: "M3 8h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H3zM3 8V6a2 2 0 0 1 2-2h10M16 13h2",
 } as const;
@@ -87,6 +88,7 @@ const ADMIN_SECTIONS: Section[] = [
     items: [
       { label: "Sources", path: "/admin/data-bank", d: I.folder },
       { label: "Meta Ads", path: "/admin/meta-ads", d: I.megaphone },
+      { label: "WhatsApp Monitor", path: "/admin/whatsapp", d: I.chat },
     ],
   },
   {

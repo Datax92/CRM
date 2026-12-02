@@ -65,6 +65,8 @@ export function noteWrite(path: string | undefined): void {
   if (!path) return;
   forgetCached(docKey(path));
   if (path.startsWith("users/")) forgetCached("roster:");
+  // The set of monitored WhatsApp numbers the webhook checks — `lib/server/whatsappMonitor`.
+  if (path.startsWith("waNumbers/")) forgetCached("waNumbers:");
   // Any attendance record written drops every cached month — see
   // `lib/server/attendanceMonth`. Months, not just the record's own, because a
   // record's month is in its data, not in its path.

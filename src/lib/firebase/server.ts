@@ -1,6 +1,7 @@
 import { initializeApp, getApps, cert, type App } from "firebase-admin/app";
 import { getFirestore, initializeFirestore, type Firestore } from "firebase-admin/firestore";
 import { getAuth, type Auth } from "firebase-admin/auth";
+import { getStorage } from "firebase-admin/storage";
 import { installLeadStamp } from "@/lib/server/leadStampInstall";
 import { installReadMeter } from "@/lib/server/readMeter";
 
@@ -118,6 +119,21 @@ export function getAdminDb(): Firestore {
   // `lib/server/readMeter`.
   installReadMeter(firestore);
   return firestore;
+}
+
+/**
+ * The Storage bucket the server writes to — WhatsApp media copies today.
+ * `FIREBASE_STORAGE_BUCKET`, else the browser's configured bucket, else the
+ * project's default `{projectId}.firebasestorage.app`.
+ */
+export function getAdminBucket() {
+  const app = getAdminApp();
+  const projectId = process.env.FIREBASE_PROJECT_ID || process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "leadway-496cd";
+  const name =
+    process.env.FIREBASE_STORAGE_BUCKET ||
+    process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET ||
+    `${projectId}.firebasestorage.app`;
+  return getStorage(app).bucket(name);
 }
 
 export function getAdminAuth(): Auth {

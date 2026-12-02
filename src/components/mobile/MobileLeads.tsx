@@ -152,7 +152,8 @@ export function MobileLeads({
   const { isOpened, markOpened } = useOpenedLeads(user?.uid);
 
   const [query, setQuery] = useState("");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  // `?lead=` opens one lead on arrival (the WhatsApp monitor's "Open lead").
+  const [selectedId, setSelectedId] = useState<string | null>(() => searchParams.get("lead"));
   const [assigning, setAssigning] = useState<Lead | null>(null);
   const [banner, setBanner] = useState<string | null>(null);
   const [personalOpen, setPersonalOpen] = useState(false);

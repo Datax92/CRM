@@ -428,6 +428,16 @@ service cloud.firestore {
     }
 
     /*
+      WhatsApp monitor (owner, 2026-12-02): every chat on a connected number.
+      The admin alone reads it — not HR, not managers. Written only by
+      /api/webhooks/meta and the monitor's Server Actions (Admin SDK).
+    */
+    match /waNumbers/{id}       { allow read: if isAdmin(); allow write: if false; }
+    match /waConversations/{id} { allow read: if isAdmin(); allow write: if false; }
+    match /waMessages/{id}      { allow read: if isAdmin(); allow write: if false; }
+    match /waContacts/{id}      { allow read: if isAdmin(); allow write: if false; }
+
+    /*
       Leads that arrived but could not be filed — a form with no phone
       question, or a field under a name the intake did not recognise. Read by
       the Meta Ads screen so nothing is lost in silence; written only by the

@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
 import { meterReads } from '@/lib/server/readMeter';
 import {
   verifyMetaSignature,
@@ -10,10 +10,13 @@ import { notifyMetaLead } from '@/lib/server/metaFiling';
 import { fileAndOfferMetaLead } from '@/lib/server/metaDistribute';
 import { fileWhatsAppMessage, splitCloudApiMessages } from '@/lib/server/whatsappFiling';
 import { karachiDayKey } from '@/lib/dates';
+import { archiveAll, recordWhatsAppDelivery } from '@/lib/server/whatsappMonitor';
 
 // firebase-admin and node:crypto both require the Node runtime.
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+// A history import can be thousands of messages, and media is copied after answering.
+export const maxDuration = 60;
 
 
 
@@ -93,9 +96,29 @@ async function handlePOST(request: Request) {
         }
       }
     }
+
+    /*
+      **The WhatsApp monitor** (owner, 2026-12-02) — every chat on a connected
+      number, recorded for the admin. Independent of the intake above: it only
+      records what was said, for numbers in `waNumbers`. Files are copied to
+      Storage after answering, because Meta deletes them after 7 days and must
+      not be kept waiting on the downloads.
+    */
+    let monitorFailed = false;
+    try {
+      const jobs = await recordWhatsAppDelivery(body);
+      if (jobs.length) {
+        const deadline = Date.now() + 45_000;
+        after(() => archiveAll(jobs, deadline).then(() => undefined, (err) => console.error('[whatsapp] archive error', err)));
+      }
+    } catch (error) {
+      monitorFailed = true;
+      console.error('[whatsapp] monitor failed to record a delivery:', error instanceof Error ? error.message : error);
+    }
+
     // Non-2xx makes Meta redeliver; the message id and the phone rule make a
-    // redelivery of anything already filed a no-op.
-    return NextResponse.json({ filed, failed }, { status: failed > 0 ? 500 : 200 });
+    // redelivery of anything already filed (or recorded) a no-op.
+    return NextResponse.json({ filed, failed }, { status: failed > 0 || monitorFailed ? 500 : 200 });
   }
 
   if (body.object !== 'page') {

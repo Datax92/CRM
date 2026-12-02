@@ -63,6 +63,16 @@ follow-ups, attendance, payroll and financial reporting.
 - **One person's open leads can be picked and handed on** (owner, 2026-10-01 — somebody let go holding 185). **Reassign leads** on a person's record, admin only, opens `/admin/employees/reassign/{uid}` (`ReassignWorkspace`): the Data Bank folder's screen about a person — `AssignedLeadRow` with a tick box, `ReassignBar` (25/50/75/100, **All**, Reassign to…), and `LeadDetailPane` / `MobileLeadDetail` to read a lead first. Only open leads are listed; a quick pick takes from the whole filtered list, not the page. It writes through `assignLeadsBulk`, so a lead moves and keeps everything — remarks, follow-ups, status, KYC, audit trail — and the `BULK_ASSIGNED` event names who it came from and went to. **An admin may give leads to an admin (themselves) through `assignLeadsBulk`**; the single-lead actions still refuse one. KPI counters do not move. (A first version the same day took a number per recipient; the owner replaced it within hours.)
 - Windows and the 1–10 scale are defined once in `src/lib/constants/distribution.ts`, including the minute figures used in user-facing copy, so wording cannot drift from the clock.
 
+## WhatsApp monitor
+
+- **Every chat on a connected number, for the admin alone** (owner, 2026-12-02 — "admin should be able to access all the WhatsApp messages of employees or numbers added"). Ported from the OS Travel portal's monitor. `/admin/whatsapp` (`WhatsAppMonitor`), read-only: employees keep the WhatsApp Business app on their phones (Coexistence) and Meta copies every message to `/api/webhooks/meta`, which already took WhatsApp leads — one Meta app has one WhatsApp webhook, so the monitor lives in the same route (`recordWhatsAppDelivery`) beside the unchanged intake. Fields: `messages`, `smb_message_echoes` (the employee's replies), `history`, `smb_app_state_sync`.
+  - **Only connected numbers are recorded** (`waNumbers`, read once a minute per server). The company number's messages reach the CRM for lead intake; recording them too is the admin's choice, by connecting it.
+  - `lib/whatsappMonitor` is the pure plan (tested); `lib/server/whatsappMonitor` writes it. `waMessages/{metaId}` (idempotent), `waConversations/{phoneId}_{wa}` (moves forward only; a message counts once via `inChat`), `waContacts`. Edits keep the original text, deletes are kept and marked. Sort keys page without composite indexes.
+  - **Media is copied to Storage** (`whatsapp-media/{mediaId}`) after the webhook answers, because Meta deletes it in 7 days; `/api/whatsapp/media` hands signed links, or streams through the server when Storage is unavailable; `/api/whatsapp/archive` retries failures (five tries).
+  - **A chat names its lead** by `phoneKey` against the admin's lead window — no extra reads — and links to `/admin/leads?lead={id}` (both leads screens now read `?lead=`).
+  - Connecting is a WABA id pasted on the Numbers panel (`connectWhatsAppNumber` subscribes the app and lists the numbers). Needs `WHATSAPP_ACCESS_TOKEN`. The panel's setup check names missing webhook fields.
+  - Rules: the four `wa*` collections are `isAdmin()` read, no browser writes.
+
 ## Leads
 
 - **The pipeline is inbound only.** Meta Ads intake plus records promoted out of the Data Bank. There is no Add Lead on the leads screen. (`AddLeadModal.tsx` / `MobileAddLead.tsx` are kept, complete and unused, for a possible one-off referral case.)
@@ -486,6 +496,15 @@ out of the script.
 ---
 
 # Session log (last 5 days)
+
+### 2026-12-02 — the WhatsApp monitor
+
+*"i want to add the whatsapp feature just like the one in osportalorigin … admin should be able to access all the whatsapp messages of employees or numbers added."* Rule under **WhatsApp monitor**.
+
+- **Validation**: typecheck 0, `test` **936/936** (13 new, `whatsappMonitor.test.ts`), `eslint src` 7 / 44 — identical with and without the change, `next build` (demo) compiles with `/admin/whatsapp` and both API routes. **Not seen in a browser** (Chrome could not reach this machine's localhost) and **not run against Meta or the live project** — no `.env.local` here.
+- **Owed before it records anything:** `npm run deploy:rules`; `WHATSAPP_ACCESS_TOKEN` on Vercel; the CRM app's WhatsApp webhook subscribed to `smb_message_echoes`, `history`, `smb_app_state_sync`; each number connected by WABA id. Media needs Firebase Storage on — if the bucket refuses, files still play through the server but are lost after Meta's 7 days.
+- **Write cost**: every message is ~2 writes (message + chat) plus 1 read; a history import is one write per message. On the free plan's 20k writes/day a busy number or a 6-month import can spend the day — watch it on the first import.
+
 
 ### 2026-10-19 — a spending can be a loan
 

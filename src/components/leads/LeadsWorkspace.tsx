@@ -183,7 +183,8 @@ export function LeadsWorkspace({
   const { subAdmins } = useSubAdmins(canAssignSideways && roleReady);
 
   const [query, setQuery] = useState("");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  // `?lead=` opens one lead on arrival — the WhatsApp monitor links a chat to its lead this way.
+  const [selectedId, setSelectedId] = useState<string | null>(() => searchParams.get("lead"));
   // Read state is per-person and per-browser — see the hook for why it is not
   // a field on the lead.
   const { isOpened, markOpened } = useOpenedLeads(user?.uid);

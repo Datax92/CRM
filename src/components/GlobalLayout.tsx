@@ -8,7 +8,7 @@ import {
   Settings, ChevronsLeft, ChevronsRight, Database, FolderOpen,
   ListChecks, IdCard, SlidersHorizontal,
   Handshake, Receipt, FileBarChart, Users2, Building2, TrendingUp, Car,
-  PiggyBank, ReceiptText, Wallet2, BarChart3, Megaphone, PieChart,
+  PiggyBank, ReceiptText, Wallet2, BarChart3, Megaphone, PieChart, MessageCircle,
   CalendarCheck, CalendarDays, CalendarClock, UserCheck, AlertTriangle, LayoutDashboard,
   BadgeDollarSign, ShieldCheck
 } from "lucide-react";
@@ -170,7 +170,9 @@ export function GlobalLayout({ children }: { children: React.ReactNode }) {
           { title: "Sources", path: "/admin/data-bank", icon: FolderOpen },
           // Facebook lead ads land in their own folders, one per campaign. This
           // screen is the way into them — see `MetaAdsView`.
-          { title: "Meta Ads", path: "/admin/meta-ads", icon: Megaphone }
+          { title: "Meta Ads", path: "/admin/meta-ads", icon: Megaphone },
+          // Every chat on the team's connected WhatsApp numbers, read-only.
+          { title: "WhatsApp Monitor", path: "/admin/whatsapp", icon: MessageCircle }
         ]
       },
       {
