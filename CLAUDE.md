@@ -300,7 +300,28 @@ follow-ups, attendance, payroll and financial reporting.
 
 # Design system
 
-Tokens live in `src/app/globals.css` (`:root` + `@theme inline`, Tailwind v4).
+**The shell is Fatima Marketing's (Property-CRM design system), ported 2026-12-02.** A themed
+top navbar (`components/shell/Navbar`) replaces the side rail; `/home` is the app grid
+(`HomeLauncher` + `HomeSections`: drag-and-drop tiles, a cards-under-headings view, shortcuts,
+wallpapers); the Day End report moved to **`/dashboard`**. Menus for every role are
+**`src/lib/navigation.ts`** — the navbar, the home tiles and the phone title bar all read it, so
+a new screen is added there once. `/appearance` offers 8 themes, wallpapers, icon packs and
+presets, kept per browser (`lib/appearance`, `AppearanceContext`, read through
+`hooks/useStoredValue` — never `setState` in an effect). **Default theme: Margalla Emerald**
+(`#0E4D3A` + gold), set on `<html data-theme>` in `app/layout.tsx` and `DEFAULT_LOOK`.
+Shell styles are `src/app/fm-shell.css`.
+
+**Colours are theme variables, not hex.** `--brand`, `--brand-2`, `--brand-dk`, `--brand-wash`,
+`--brand-edge`, `--hl`, `--paper`, `--paper-2`, `--card`, `--rule`, `--rule-2`, `--ink`/`-2`/`-3`,
+and the theme-neutral `--good`/`--bad`/`--warn`/`--accent` families. Every screen's old teal hex
+was mapped to them (the map was derived from Fatima's own diffs), so inner screens keep their
+layout and re-tint with the theme. **Write `var(--brand)`, never `#2f7d78`.** Exceptions that must
+stay hex: canvas effects (`effects/*`, `ui/kinetic-grid`) and `DealReceipt` (prints from an iframe
+that cannot see the variables). One face everywhere: Inter (`--font-jakarta`, `--font-dashboard`,
+`--font-directory` all resolve to it). The desktop page frame pads 32px; a full-bleed screen
+cancels it with `-m-8` / `margin: -32px`.
+
+*Before the port (history):* tokens lived in `src/app/globals.css` (`:root` + `@theme inline`, Tailwind v4).
 
 **Teal, not the old slate/indigo.** `--color-background #e9f1f0` · `--color-surface #FFFFFF` ·
 `--color-primary #4f9c99` · `-dark #3f8f8a` · `-deep #2f7d78` · success `#3f8f8a` ·
@@ -341,7 +362,7 @@ and an element rule beats a family inherited from a container.
 
 ## Routes
 
-`/home` — Day End Report + the punch strip (every role) ·
+`/home` — the app grid (every role) · `/dashboard` — Day End Report + the punch strip · `/appearance` ·
 `/admin/leads` (unified workspace; `/active|/new|/closed` redirect into `?filter=`) ·
 `/admin/leads/campaigns` · `/admin/data-bank[/{folderId}]` · `/admin/clients[/{folderId}]` ·
 `/admin/employees/directory` · `/admin/attendance/*` · `/admin/money` ·
@@ -496,6 +517,16 @@ out of the script.
 ---
 
 # Session log (last 5 days)
+
+### 2026-12-02 (second) — the Fatima Marketing UI, in green
+
+*"change the ui of this crm to exactly like fatima marketing … theme of green … inside should be matching but same as it is here."* Owner's choices: Margalla Emerald as default, inner screens recoloured with their layout unchanged, Day End to `/dashboard`, the full Appearance page. Rules under **Design system**.
+
+- **Ported, not copied file by file**: `~/FatimaMarketingCRM` is a fork of this CRM with functional differences (Postgres, fewer modules), so its shell files were brought in and the inner screens were recoloured by a hex → variable map derived from Fatima's diffs (177 colours, none ambiguous; 2,144 replacements in 101 files). After it, the lead pane, Data Bank, folders and directory match Fatima byte for byte.
+- **Kept from this CRM**: every module Fatima dropped (StateLife … Group Expense, Payroll, salaries — all in `navigation.ts` and the phone sheet), the WhatsApp monitor, the Accounts back bar, the Mahziyar name (`lib/brand`) and a two-tower mark drawn from the logo (`shell/Brand`).
+- **Also taken from Fatima**: the phone's per-screen title bar (`MobileShell`, from `navigation.ts`), the portalled account sheet, My Profile as a page (`EmployeeDetailModal inline`), the 32px frame bleed, the demo banner's short form.
+- **Fatima's shell carried 11 lint errors** (setState in effects, `any`, a ref read in render). Fixed rather than suppressed: `hooks/useStoredValue` (`useSyncExternalStore` over `localStorage`), the wallpaper reads its colour through a MutationObserver store, unused `PropArt` removed.
+- **Validation**: typecheck 0, `test` 936/936, `eslint src` 6 errors / 44 warnings (below the 7 baseline), demo `next build` compiles every route, ten changed routes served 200 from the demo dev server. **Not seen in a browser** — Chrome was not connected.
 
 ### 2026-12-02 — the WhatsApp monitor
 

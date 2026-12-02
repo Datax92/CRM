@@ -27,11 +27,11 @@ import type { AccountKind } from "@/lib/ledger";
 export const A = {
   ...E,
   /** Money in, approved, positive. */
-  positive: "#1f7a52",
-  positiveBg: "#eaf6f0",
+  positive: "var(--good)",
+  positiveBg: "var(--good-wash)",
   /** Money out, rejected, negative. */
   negative: "#b4443a",
-  negativeBg: "#fdeeec",
+  negativeBg: "var(--bad-wash)",
   /** Waiting on somebody. */
   pending: "#9a7420",
   pendingBg: "#fdf7e7",

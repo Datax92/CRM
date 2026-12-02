@@ -166,7 +166,7 @@ export function SalaryProfilesPanel({
                       <span style={{ display: "block", fontSize: 9.5, fontWeight: 700, letterSpacing: "0.5px", textTransform: "uppercase", color: F.faint }}>
                         {item.label}
                       </span>
-                      <span style={{ display: "block", fontSize: 12.5, fontWeight: 700, color: item.warn ? "#a5762a" : F.muted, fontVariantNumeric: "tabular-nums" }}>
+                      <span style={{ display: "block", fontSize: 12.5, fontWeight: 700, color: item.warn ? "var(--warn)" : F.muted, fontVariantNumeric: "tabular-nums" }}>
                         {item.value}
                       </span>
                     </span>
@@ -209,10 +209,10 @@ export function SalaryProfilesPanel({
                         {profile.role === "subadmin" ? " · Manager" : ""}
                       </p>
                     </td>
-                    <td style={{ ...cell, textAlign: "left", color: profile.joinedAt ? F.muted : "#a5762a" }}>
+                    <td style={{ ...cell, textAlign: "left", color: profile.joinedAt ? F.muted : "var(--warn)" }}>
                       {joinedLabel(profile.joinedAt)}
                     </td>
-                    <td style={{ ...cell, color: profile.salary > 0 ? F.muted : "#a5762a" }}>
+                    <td style={{ ...cell, color: profile.salary > 0 ? F.muted : "var(--warn)" }}>
                       {profile.salary > 0 ? rupees(profile.salary) : "Not set"}
                     </td>
                     <td style={cell}>{profile.allowance > 0 ? rupees(profile.allowance) : "—"}</td>

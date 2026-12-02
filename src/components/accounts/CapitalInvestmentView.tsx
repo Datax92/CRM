@@ -295,10 +295,10 @@ function PotList({ pots, byPot, loading, ready, getIdToken, isMobile }: {
   const filtered = pots.filter((pot) => !needle || pot.name.toLowerCase().includes(needle));
 
   const statCards: StatCard[] = [
-    { label: "Put In", value: formatMoney(totals.received), note: `${pots.length} investment${pots.length === 1 ? "" : "s"}`, pill: `${pots.length}`, pct: 100, color: "#141f1e", accent: "#3f8f8a", icon: ICON.receipt },
-    { label: "Still In Hand", value: formatMoney(totals.inPot), note: "not yet spent out of the pots", pill: null, pct: totals.received ? Math.round((totals.inPot / totals.received) * 100) : 0, color: "#2f7d78", accent: "#4fa39c", icon: ICON.wallet },
-    { label: "Spent On Them", value: formatMoney(totals.cost), note: "every spending, whoever paid it", pill: null, pct: totals.cost && totals.received ? Math.min(100, Math.round((totals.cost / totals.received) * 100)) : 0, color: "#141f1e", accent: "#c99a2e", icon: ICON.bars },
-    { label: "Not Paid Yet", value: formatMoney(totals.unfunded), note: totals.unfunded > 0 ? "spendings with no account behind them" : "every spending is funded", pill: totals.unfunded > 0 ? "Owed" : "Clear", tone: totals.unfunded > 0 ? "warn" : "good", pct: totals.cost ? Math.round((totals.unfunded / totals.cost) * 100) : 0, color: totals.unfunded > 0 ? "#a5762a" : "#2f7d78", accent: "#c0574a", icon: ICON.clock },
+    { label: "Put In", value: formatMoney(totals.received), note: `${pots.length} investment${pots.length === 1 ? "" : "s"}`, pill: `${pots.length}`, pct: 100, color: "var(--ink)", accent: "var(--brand)", icon: ICON.receipt },
+    { label: "Still In Hand", value: formatMoney(totals.inPot), note: "not yet spent out of the pots", pill: null, pct: totals.received ? Math.round((totals.inPot / totals.received) * 100) : 0, color: "var(--brand)", accent: "var(--brand-2)", icon: ICON.wallet },
+    { label: "Spent On Them", value: formatMoney(totals.cost), note: "every spending, whoever paid it", pill: null, pct: totals.cost && totals.received ? Math.min(100, Math.round((totals.cost / totals.received) * 100)) : 0, color: "var(--ink)", accent: "var(--accent)", icon: ICON.bars },
+    { label: "Not Paid Yet", value: formatMoney(totals.unfunded), note: totals.unfunded > 0 ? "spendings with no account behind them" : "every spending is funded", pill: totals.unfunded > 0 ? "Owed" : "Clear", tone: totals.unfunded > 0 ? "warn" : "good", pct: totals.cost ? Math.round((totals.unfunded / totals.cost) * 100) : 0, color: totals.unfunded > 0 ? "var(--warn)" : "var(--brand)", accent: "var(--bad)", icon: ICON.clock },
   ];
 
   const rows: ExpenseRowModel[] = filtered.map((pot) => {
@@ -361,7 +361,7 @@ function PotList({ pots, byPot, loading, ready, getIdToken, isMobile }: {
       />
 
       {banner && (
-        <p role="status" style={{ borderRadius: 12, background: banner.ok ? "#e8f5f3" : "#fdeeec", border: `1px solid ${banner.ok ? "#bfe0dc" : "#f0c4bd"}`, padding: "11px 14px", fontSize: 12.5, fontWeight: 600, color: banner.ok ? X.deep : "#a33a29" }}>
+        <p role="status" style={{ borderRadius: 12, background: banner.ok ? "var(--brand-wash)" : "var(--bad-wash)", border: `1px solid ${banner.ok ? "var(--brand-edge)" : "var(--bad-edge)"}`, padding: "11px 14px", fontSize: 12.5, fontWeight: 600, color: banner.ok ? X.deep : "var(--bad)" }}>
           {banner.text}
         </p>
       )}
@@ -959,8 +959,8 @@ function VentureView({ pot, ledger, spendings, loading, getIdToken, isMobile, on
   const page = usePagination(rows, 12);
 
   const statCards: StatCard[] = [
-    { label: "Put In", value: formatMoney(figures.received), note: `${contributions.length} contribution${contributions.length === 1 ? "" : "s"}`, pill: `${contributions.length}`, pct: 100, color: "#141f1e", accent: "#3f8f8a", icon: ICON.receipt },
-    { label: "Still In Hand", value: formatMoney(figures.inHand), note: "in this pot, not yet spent", pill: null, pct: figures.received ? Math.max(0, Math.round((figures.inHand / figures.received) * 100)) : 0, color: figures.inHand < 0 ? "#a8483c" : "#2f7d78", accent: "#4fa39c", icon: ICON.wallet },
+    { label: "Put In", value: formatMoney(figures.received), note: `${contributions.length} contribution${contributions.length === 1 ? "" : "s"}`, pill: `${contributions.length}`, pct: 100, color: "var(--ink)", accent: "var(--brand)", icon: ICON.receipt },
+    { label: "Still In Hand", value: formatMoney(figures.inHand), note: "in this pot, not yet spent", pill: null, pct: figures.received ? Math.max(0, Math.round((figures.inHand / figures.received) * 100)) : 0, color: figures.inHand < 0 ? "var(--bad)" : "var(--brand)", accent: "var(--brand-2)", icon: ICON.wallet },
     {
       label: "Spent On It",
       value: formatMoney(figures.cost),
@@ -969,8 +969,8 @@ function VentureView({ pot, ledger, spendings, loading, getIdToken, isMobile, on
         : `${spendingRows.length} spending${spendingRows.length === 1 ? "" : "s"}, whoever paid`,
       pill: null,
       pct: figures.received ? Math.min(100, Math.round((figures.cost / figures.received) * 100)) : 0,
-      color: "#141f1e",
-      accent: "#c99a2e",
+      color: "var(--ink)",
+      accent: "var(--accent)",
       icon: ICON.bars,
     },
     ...(figures.loanCount > 0
@@ -983,12 +983,12 @@ function VentureView({ pot, ledger, spendings, loading, getIdToken, isMobile, on
           pill: figures.lentOut > 0 ? "Owed" : "Back",
           tone: (figures.lentOut > 0 ? "warn" : "good") as "warn" | "good",
           pct: figures.lentTotal ? Math.round((figures.lentOut / figures.lentTotal) * 100) : 0,
-          color: figures.lentOut > 0 ? "#a5762a" : "#2f7d78",
-          accent: "#4f9c99",
+          color: figures.lentOut > 0 ? "var(--warn)" : "var(--brand)",
+          accent: "var(--brand-2)",
           icon: HAND,
         } satisfies StatCard]
       : []),
-    { label: "Not Paid Yet", value: formatMoney(figures.unfunded), note: figures.unfunded > 0 ? "no account behind them yet" : "every spending is funded", pill: figures.unfunded > 0 ? "Owed" : "Clear", tone: figures.unfunded > 0 ? "warn" : "good", pct: figures.cost ? Math.round((figures.unfunded / figures.cost) * 100) : 0, color: figures.unfunded > 0 ? "#a5762a" : "#2f7d78", accent: "#c0574a", icon: ICON.clock },
+    { label: "Not Paid Yet", value: formatMoney(figures.unfunded), note: figures.unfunded > 0 ? "no account behind them yet" : "every spending is funded", pill: figures.unfunded > 0 ? "Owed" : "Clear", tone: figures.unfunded > 0 ? "warn" : "good", pct: figures.cost ? Math.round((figures.unfunded / figures.cost) * 100) : 0, color: figures.unfunded > 0 ? "var(--warn)" : "var(--brand)", accent: "var(--bad)", icon: ICON.clock },
   ];
 
   return (
@@ -1030,7 +1030,7 @@ function VentureView({ pot, ledger, spendings, loading, getIdToken, isMobile, on
       />
 
       {banner && (
-        <p role="status" style={{ borderRadius: 12, background: banner.ok ? "#e8f5f3" : "#fdeeec", border: `1px solid ${banner.ok ? "#bfe0dc" : "#f0c4bd"}`, padding: "11px 14px", fontSize: 12.5, fontWeight: 600, color: banner.ok ? X.deep : "#a33a29" }}>
+        <p role="status" style={{ borderRadius: 12, background: banner.ok ? "var(--brand-wash)" : "var(--bad-wash)", border: `1px solid ${banner.ok ? "var(--brand-edge)" : "var(--bad-edge)"}`, padding: "11px 14px", fontSize: 12.5, fontWeight: 600, color: banner.ok ? X.deep : "var(--bad)" }}>
           {banner.text}
         </p>
       )}
@@ -1056,7 +1056,7 @@ function VentureView({ pot, ledger, spendings, loading, getIdToken, isMobile, on
       />
 
       {tab === "REMOVED" && (
-        <p style={{ fontSize: 12, color: removedError ? "#a33a29" : X.faint, fontWeight: 600, lineHeight: 1.6 }}>
+        <p style={{ fontSize: 12, color: removedError ? "var(--bad)" : X.faint, fontWeight: 600, lineHeight: 1.6 }}>
           {removedError ?? "Everything removed from this pot is kept here with who removed it and when. It no longer counts in the figures above."}
         </p>
       )}
@@ -1299,7 +1299,7 @@ function VentureView({ pot, ledger, spendings, loading, getIdToken, isMobile, on
               <button type="button" onClick={() => setDeleting(null)}
                 style={{ borderRadius: 10, border: `1px solid ${X.line}`, background: "#fff", color: X.muted, padding: "10px 16px", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>Keep it</button>
               <button type="button" disabled={busyId === deleting.spending.id} onClick={() => void confirmDelete()}
-                style={{ borderRadius: 10, border: "none", background: "#a8483c", color: "#fff", padding: "10px 20px", fontSize: 13.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: busyId === deleting.spending.id ? 0.5 : 1 }}>
+                style={{ borderRadius: 10, border: "none", background: "var(--bad)", color: "#fff", padding: "10px 20px", fontSize: 13.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: busyId === deleting.spending.id ? 0.5 : 1 }}>
                 {busyId === deleting.spending.id ? "Deleting…" : "Delete"}
               </button>
             </div>
@@ -1308,7 +1308,7 @@ function VentureView({ pot, ledger, spendings, loading, getIdToken, isMobile, on
             <strong style={{ color: X.ink }}>{deleting.spending.title}</strong> · {formatMoney(deleting.spending.amount)} · {deleting.spending.dayKey}
           </p>
           {deleting.payments > 0 ? (
-            <p style={{ marginTop: 10, borderRadius: 10, background: "#fdf5e6", border: "1px solid #ecdcae", padding: "11px 13px", fontSize: 12.5, fontWeight: 600, color: "#8a6321", lineHeight: 1.6 }}>
+            <p style={{ marginTop: 10, borderRadius: 10, background: "var(--warn-wash)", border: "1px solid var(--accent-edge)", padding: "11px 13px", fontSize: 12.5, fontWeight: 600, color: "var(--accent-ink)", lineHeight: 1.6 }}>
               {formatMoney(deleting.total)} has been paid for this from {deleting.payments} account{deleting.payments === 1 ? "" : "s"}.
               Deleting it removes {deleting.payments === 1 ? "that movement" : "those movements"} too and puts the money back —
               otherwise the account would show cash gone for a record that no longer exists.
@@ -1328,7 +1328,7 @@ function VentureView({ pot, ledger, spendings, loading, getIdToken, isMobile, on
               <button type="button" onClick={() => setDeletingDirectTxn(null)}
                 style={{ borderRadius: 10, border: `1px solid ${X.line}`, background: "#fff", color: X.muted, padding: "10px 16px", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>Keep it</button>
               <button type="button" disabled={busyId === deletingDirectTxn.id} onClick={() => void confirmDeleteDirect()}
-                style={{ borderRadius: 10, border: "none", background: "#a8483c", color: "#fff", padding: "10px 20px", fontSize: 13.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: busyId === deletingDirectTxn.id ? 0.5 : 1 }}>
+                style={{ borderRadius: 10, border: "none", background: "var(--bad)", color: "#fff", padding: "10px 20px", fontSize: 13.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: busyId === deletingDirectTxn.id ? 0.5 : 1 }}>
                 {busyId === deletingDirectTxn.id ? "Deleting…" : "Delete"}
               </button>
             </div>
@@ -1340,7 +1340,7 @@ function VentureView({ pot, ledger, spendings, loading, getIdToken, isMobile, on
             Deleting this removes the entry and restores {formatMoney(deletingDirectTxn.amount)} back into {pot.name}. A copy is kept under Removed, with who removed it and when.
           </p>
           {readPaidBack(deletingDirectTxn).paidBack > 0 && (
-            <p style={{ marginTop: 10, borderRadius: 10, background: "#fdf5e6", border: "1px solid #ecdcae", padding: "11px 13px", fontSize: 12.5, fontWeight: 600, color: "#8a6321", lineHeight: 1.6 }}>
+            <p style={{ marginTop: 10, borderRadius: 10, background: "var(--warn-wash)", border: "1px solid var(--accent-edge)", padding: "11px 13px", fontSize: 12.5, fontWeight: 600, color: "var(--accent-ink)", lineHeight: 1.6 }}>
               {formatMoney(readPaidBack(deletingDirectTxn).paidBack)} has been paid back against this
               {(() => {
                 const from = [...new Set((payBacksBySpending.get(deletingDirectTxn.id) ?? []).map((line) => line.fromName))];
@@ -1359,7 +1359,7 @@ function VentureView({ pot, ledger, spendings, loading, getIdToken, isMobile, on
               <button type="button" onClick={() => setRemovingPayBack(null)}
                 style={{ borderRadius: 10, border: `1px solid ${X.line}`, background: "#fff", color: X.muted, padding: "10px 16px", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>Keep it</button>
               <button type="button" disabled={busyId === removingPayBack.id} onClick={() => void confirmRemovePayBack()}
-                style={{ borderRadius: 10, border: "none", background: "#a8483c", color: "#fff", padding: "10px 20px", fontSize: 13.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: busyId === removingPayBack.id ? 0.5 : 1 }}>
+                style={{ borderRadius: 10, border: "none", background: "var(--bad)", color: "#fff", padding: "10px 20px", fontSize: 13.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: busyId === removingPayBack.id ? 0.5 : 1 }}>
                 {busyId === removingPayBack.id ? "Removing…" : "Remove"}
               </button>
             </div>
@@ -1403,7 +1403,7 @@ function VentureView({ pot, ledger, spendings, loading, getIdToken, isMobile, on
               <button type="button" onClick={() => setRemovingLoanReturn(null)}
                 style={{ borderRadius: 10, border: `1px solid ${X.line}`, background: "#fff", color: X.muted, padding: "10px 16px", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>Keep it</button>
               <button type="button" disabled={busyId === removingLoanReturn.id} onClick={() => void confirmRemoveLoanReturn()}
-                style={{ borderRadius: 10, border: "none", background: "#a8483c", color: "#fff", padding: "10px 20px", fontSize: 13.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: busyId === removingLoanReturn.id ? 0.5 : 1 }}>
+                style={{ borderRadius: 10, border: "none", background: "var(--bad)", color: "#fff", padding: "10px 20px", fontSize: 13.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: busyId === removingLoanReturn.id ? 0.5 : 1 }}>
                 {busyId === removingLoanReturn.id ? "Removing…" : "Remove"}
               </button>
             </div>
@@ -1487,7 +1487,7 @@ function VentureView({ pot, ledger, spendings, loading, getIdToken, isMobile, on
               <button type="button" onClick={() => setRemovingContribution(null)}
                 style={{ borderRadius: 10, border: `1px solid ${X.line}`, background: "#fff", color: X.muted, padding: "10px 16px", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>Keep it</button>
               <button type="button" disabled={busyId === removingContribution.id} onClick={() => void removeContribution()}
-                style={{ borderRadius: 10, border: "none", background: "#a8483c", color: "#fff", padding: "10px 20px", fontSize: 13.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: busyId === removingContribution.id ? 0.5 : 1 }}>
+                style={{ borderRadius: 10, border: "none", background: "var(--bad)", color: "#fff", padding: "10px 20px", fontSize: 13.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: busyId === removingContribution.id ? 0.5 : 1 }}>
                 {busyId === removingContribution.id ? "Removing…" : "Remove"}
               </button>
             </div>
@@ -1577,7 +1577,7 @@ function PayBackList({ potName, lines, busyId, onRemove }: {
             aria-label={`Remove the ${formatMoney(line.amount)} pay-back from ${line.fromName}`}
             className="acc-press"
             style={{
-              flexShrink: 0, borderRadius: 999, border: "1px solid #f0dcd8", background: "#fff", color: "#a8483c",
+              flexShrink: 0, borderRadius: 999, border: "1px solid var(--bad-edge)", background: "#fff", color: "var(--bad)",
               padding: "6px 12px", fontSize: 12, fontWeight: 700, cursor: busyId === line.id ? "wait" : "pointer",
               fontFamily: "inherit", opacity: busyId === line.id ? 0.55 : 1,
             }}
@@ -1616,14 +1616,14 @@ function LoanPanel({ loan, lines, busyId, onRemove }: {
         <span style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: "1.3px", textTransform: "uppercase", color: X.faint }}>
           Lent to {loan.to}
         </span>
-        <span style={{ fontSize: 11, fontWeight: 700, color: loan.settled ? X.deep : "#a5762a", whiteSpace: "nowrap" }}>
+        <span style={{ fontSize: 11, fontWeight: 700, color: loan.settled ? X.deep : "var(--warn)", whiteSpace: "nowrap" }}>
           {loan.lent <= 0 ? "Not paid out yet" : loan.settled ? "All back" : `${formatMoney(loan.owed)} owed`}
         </span>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 10, padding: "12px 16px" }}>
         {figure("Lent", loan.lent, X.ink)}
         {figure("Returned", loan.returned, X.deep)}
-        {figure("Still owed", loan.owed, loan.owed > 0 ? "#a5762a" : X.deep)}
+        {figure("Still owed", loan.owed, loan.owed > 0 ? "var(--warn)" : X.deep)}
       </div>
       <p style={{ padding: "0 16px 12px", fontSize: 11.5, color: X.faint, lineHeight: 1.55 }}>
         A loan is not counted as spending on Group Income or Group Expense, and what comes back is not counted as income.
@@ -1648,7 +1648,7 @@ function LoanPanel({ loan, lines, busyId, onRemove }: {
             aria-label={`Remove the ${formatMoney(line.amount)} return into ${line.intoName}`}
             className="acc-press"
             style={{
-              flexShrink: 0, borderRadius: 999, border: "1px solid #f0dcd8", background: "#fff", color: "#a8483c",
+              flexShrink: 0, borderRadius: 999, border: "1px solid var(--bad-edge)", background: "#fff", color: "var(--bad)",
               padding: "6px 12px", fontSize: 12, fontWeight: 700, cursor: busyId === line.id ? "wait" : "pointer",
               fontFamily: "inherit", opacity: busyId === line.id ? 0.55 : 1,
             }}
@@ -1698,7 +1698,7 @@ function LoanForm({ target, potName, getIdToken, onClose, onSaved }: {
         <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", width: "100%", flexWrap: "wrap" }}>
           {wasLoan && target.loan.returned <= 0 && (
             <button type="button" disabled={busy !== null} onClick={() => void submit(true)}
-              style={{ marginRight: "auto", borderRadius: 10, border: "1px solid #f0dcd8", background: "#fff", color: "#a8483c", padding: "10px 14px", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: busy ? 0.5 : 1 }}>
+              style={{ marginRight: "auto", borderRadius: 10, border: "1px solid var(--bad-edge)", background: "#fff", color: "var(--bad)", padding: "10px 14px", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: busy ? 0.5 : 1 }}>
               {busy === "unmark" ? "Saving…" : "Not a loan"}
             </button>
           )}
@@ -1727,7 +1727,7 @@ function LoanForm({ target, potName, getIdToken, onClose, onSaved }: {
           {formatMoney(target.loan.returned)} has already come back, so this cannot be turned back into a plain spending until those returns are removed.
         </p>
       )}
-      {error && <p role="alert" style={{ color: "#a33a29", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
+      {error && <p role="alert" style={{ color: "var(--bad)", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
     </OverlayPanel>
   );
 }
@@ -1786,7 +1786,7 @@ function LoanReturnForm({ target, pot, accounts, balances, getIdToken, onClose, 
       <p style={{ fontSize: 13, color: X.body, lineHeight: 1.6 }}>
         Lent {formatMoney(target.loan.lent)}
         {target.loan.returned > 0 ? `, ${formatMoney(target.loan.returned)} back so far` : ""} —{" "}
-        <strong style={{ color: "#a5762a" }}>{formatMoney(target.loan.owed)} still owed</strong>.
+        <strong style={{ color: "var(--warn)" }}>{formatMoney(target.loan.owed)} still owed</strong>.
       </p>
       <OverlayCard title="What came back">
         <div style={{ display: "grid", gap: 11, gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", padding: "14px 16px" }}>
@@ -1815,14 +1815,14 @@ function LoanReturnForm({ target, pot, accounts, balances, getIdToken, onClose, 
         </div>
       </OverlayCard>
       {tooMuch && (
-        <p role="alert" style={{ fontSize: 12.5, fontWeight: 600, color: "#a33a29" }}>
+        <p role="alert" style={{ fontSize: 12.5, fontWeight: 600, color: "var(--bad)" }}>
           Only {formatMoney(target.loan.owed)} is still owed.
         </p>
       )}
       <p style={{ fontSize: 12, color: X.faint, lineHeight: 1.6 }}>
         The money goes into {intoName}. It is not counted as income or as new money put in — it is the loan coming home.
       </p>
-      {error && <p role="alert" style={{ color: "#a33a29", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
+      {error && <p role="alert" style={{ color: "var(--bad)", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
     </OverlayPanel>
   );
 }
@@ -1891,7 +1891,7 @@ function PotForm({ pot, getIdToken, onClose, onSaved }: {
           It starts empty. Add money in as often as you like — the sheet has three rows on one investment and room for more.
         </p>
       )}
-      {error && <p role="alert" style={{ color: "#a33a29", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
+      {error && <p role="alert" style={{ color: "var(--bad)", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
     </OverlayPanel>
   );
 }
@@ -1973,7 +1973,7 @@ function ContributionForm({ existing, inHand = 0, pot, getIdToken, onClose, onSa
         if ((Number(amount) || 0) === existing.amount) return null;
         return (
           <p style={{ fontSize: 12.5, fontWeight: 600, lineHeight: 1.6, borderRadius: 10, padding: "9px 12px",
-            background: after < 0 ? "#fdf4e6" : "#e8f5f3", color: after < 0 ? "#8a6321" : X.deep }}>
+            background: after < 0 ? "var(--warn-wash)" : "var(--brand-wash)", color: after < 0 ? "var(--accent-ink)" : X.deep }}>
             Still in hand after this: {formatMoney(after)}
             {after < 0 && ` — more has already been spent from ${pot.name} than this would leave put in. It will show as overdrawn.`}
           </p>
@@ -1984,7 +1984,7 @@ function ContributionForm({ existing, inHand = 0, pot, getIdToken, onClose, onSa
           {pot.name} moves by the difference. The old amount, description, date and note are kept in this entry&apos;s history.
         </p>
       )}
-      {error && <p role="alert" style={{ color: "#a33a29", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
+      {error && <p role="alert" style={{ color: "var(--bad)", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
     </OverlayPanel>
   );
 }
@@ -2136,7 +2136,7 @@ function SpendingForm({ spending, pot, getIdToken, onClose, onSaved }: {
           Recording as an unfunded spending ticket does not move money yet. Once added, you can choose which account(s) fund it.
         </p>
       )}
-      {error && <p role="alert" style={{ color: "#a33a29", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
+      {error && <p role="alert" style={{ color: "var(--bad)", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
     </OverlayPanel>
   );
 }
@@ -2219,7 +2219,7 @@ function DirectSpendingForm({
       <p style={{ fontSize: 12, color: X.faint, lineHeight: 1.6 }}>
         This spending was paid directly out of {pot.name}. Editing updates the amount in the ledger and investment spendings.
       </p>
-      {error && <p role="alert" style={{ color: "#a33a29", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
+      {error && <p role="alert" style={{ color: "var(--bad)", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
     </OverlayPanel>
   );
 }

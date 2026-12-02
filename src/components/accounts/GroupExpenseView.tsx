@@ -157,21 +157,21 @@ export function GroupExpenseView() {
     {
       label: "Made", value: money(shown.income),
       note: `${figures.incomeLines.length} income line${figures.incomeLines.length === 1 ? "" : "s"}${incomeEntries.length ? ` + ${incomeEntries.length} added` : ""}`,
-      pill: closed ? "Frozen" : "Live", tone: "good", pct: 100, color: "#2f7d78", accent: "#4fa39c", icon: ICON.bars,
+      pill: closed ? "Frozen" : "Live", tone: "good", pct: 100, color: "var(--brand)", accent: "var(--brand-2)", icon: ICON.bars,
     },
     {
       label: "Spent", value: money(shown.spent),
       note: `office ${money(shown.column("office"))} · personal ${money(shown.column("personal"))}`,
       pill: shown.income ? `${Math.round((shown.spent / shown.income) * 100)}%` : null, tone: "warn",
       pct: shown.income ? Math.min(100, Math.round((shown.spent / shown.income) * 100)) : 0,
-      color: "#a5762a", accent: "#c99a2e", icon: ICON.receipt,
+      color: "var(--warn)", accent: "var(--accent)", icon: ICON.receipt,
     },
     {
       label: "Remaining", value: money(shown.remaining),
       note: shown.remaining < 0 ? "spent more than was made" : "made minus spent",
       pill: closed ? "Closed" : "Open", tone: shown.remaining < 0 ? "bad" : "good",
       pct: shown.income ? Math.max(0, Math.min(100, Math.round((shown.remaining / shown.income) * 100))) : 0,
-      color: shown.remaining < 0 ? "#a8483c" : "#1f5c58", accent: "#2f7d78", icon: ICON.wallet,
+      color: shown.remaining < 0 ? "var(--bad)" : "var(--brand-dk)", accent: "var(--brand)", icon: ICON.wallet,
     },
   ];
 
@@ -226,7 +226,7 @@ export function GroupExpenseView() {
       key: "counts", header: "Counts as", align: "right", tone: "income",
       render: (line) => (
         <span>
-          {line.edited && <span title={`Edited — posted ${money(line.auto)}`} style={{ marginRight: 6, fontSize: 10.5, fontWeight: 800, color: "#a5762a" }}>EDITED</span>}
+          {line.edited && <span title={`Edited — posted ${money(line.auto)}`} style={{ marginRight: 6, fontSize: 10.5, fontWeight: 800, color: "var(--warn)" }}>EDITED</span>}
           <Amount value={line.amount} dashZero={false} format={money} />
         </span>
       ),
@@ -557,7 +557,7 @@ export function GroupExpenseView() {
           These figures are frozen on the month, and its lines, income edits, office expenses and personal expenses are
           locked until the month is reopened. Paying an expense from an account is still allowed.
           {!monthIsOver && (
-            <p style={{ marginTop: 10, fontWeight: 700, color: "#8a6321" }}>
+            <p style={{ marginTop: 10, fontWeight: 700, color: "var(--accent-ink)" }}>
               {monthLabel(monthKey)} has not ended yet — anything recorded later this month will not be in the closing.
             </p>
           )}

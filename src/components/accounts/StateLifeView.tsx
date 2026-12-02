@@ -280,12 +280,12 @@ export function StateLifeView() {
   const statCards = useMemo<StatCard[]>(() => {
     const pct = (n: number) => (summary.net ? Math.round((n / summary.net) * 100) : 0);
     return [
-      { label: "Passed", value: formatMoney(summary.pass), note: `${summary.count} polic${summary.count === 1 ? "y" : "ies"} in range`, pill: `${summary.count}`, pct: 100, color: "#141f1e", accent: "#3f8f8a", icon: ICON.receipt },
-      { label: "Net Commission", value: formatMoney(summary.net), note: "everything these policies will pay", pill: null, pct: 100, color: "#141f1e", accent: "#4fa39c", icon: ICON.bars },
-      { label: "Received", value: formatMoney(summary.received), note: `${pct(summary.received)}% of the commission`, pill: `${pct(summary.received)}%`, tone: "good", pct: pct(summary.received), color: "#2f7d78", accent: "#2f7d78", icon: ICON.check },
+      { label: "Passed", value: formatMoney(summary.pass), note: `${summary.count} polic${summary.count === 1 ? "y" : "ies"} in range`, pill: `${summary.count}`, pct: 100, color: "var(--ink)", accent: "var(--brand)", icon: ICON.receipt },
+      { label: "Net Commission", value: formatMoney(summary.net), note: "everything these policies will pay", pill: null, pct: 100, color: "var(--ink)", accent: "var(--brand-2)", icon: ICON.bars },
+      { label: "Received", value: formatMoney(summary.received), note: `${pct(summary.received)}% of the commission`, pill: `${pct(summary.received)}%`, tone: "good", pct: pct(summary.received), color: "var(--brand)", accent: "var(--brand)", icon: ICON.check },
       // **The figure the screen exists for**: commission earned and not yet in
       // an account, so not yet money anything can be paid from.
-      { label: "Still To Come", value: formatMoney(summary.outstanding), note: summary.outstanding > 0 ? `${summary.waiting} polic${summary.waiting === 1 ? "y" : "ies"} waiting` : "every slab is in", pill: summary.outstanding > 0 ? "Waiting" : "Clear", tone: summary.outstanding > 0 ? "warn" : "good", pct: pct(summary.outstanding), color: summary.outstanding > 0 ? "#a5762a" : "#2f7d78", accent: "#c99a2e", icon: ICON.clock },
+      { label: "Still To Come", value: formatMoney(summary.outstanding), note: summary.outstanding > 0 ? `${summary.waiting} polic${summary.waiting === 1 ? "y" : "ies"} waiting` : "every slab is in", pill: summary.outstanding > 0 ? "Waiting" : "Clear", tone: summary.outstanding > 0 ? "warn" : "good", pct: pct(summary.outstanding), color: summary.outstanding > 0 ? "var(--warn)" : "var(--brand)", accent: "var(--accent)", icon: ICON.clock },
     ];
   }, [summary]);
 
@@ -390,8 +390,8 @@ export function StateLifeView() {
                   style={{
                     display: "inline-flex", alignItems: "center", gap: 5,
                     padding: "2px 9px", borderRadius: 999, fontSize: 10.5, fontWeight: 700,
-                    background: entry.received ? "#e8f5f3" : entry.amount > 0 ? "#f2f7f6" : "#fdeeec",
-                    color: entry.received ? "#2f7d78" : entry.amount > 0 ? "#6c7d7b" : "#a8483c",
+                    background: entry.received ? "var(--brand-wash)" : entry.amount > 0 ? "var(--paper-2)" : "var(--bad-wash)",
+                    color: entry.received ? "var(--brand)" : entry.amount > 0 ? "var(--ink-2)" : "var(--bad)",
                   }}>
                   <span aria-hidden style={{ width: 5, height: 5, borderRadius: "50%", background: "currentColor" }} />
                   {entry.short} {entry.amount <= 0 ? "nil" : formatMoney(entry.amount)}
@@ -484,7 +484,7 @@ export function StateLifeView() {
       </ExpenseHero>
 
       {banner && (
-        <p role="status" style={{ borderRadius: 12, background: banner.ok ? "#e8f5f3" : "#fdeeec", border: `1px solid ${banner.ok ? "#bfe0dc" : "#f0c4bd"}`, padding: "11px 14px", fontSize: 12.5, fontWeight: 600, color: banner.ok ? X.deep : "#a33a29" }}>
+        <p role="status" style={{ borderRadius: 12, background: banner.ok ? "var(--brand-wash)" : "var(--bad-wash)", border: `1px solid ${banner.ok ? "var(--brand-edge)" : "var(--bad-edge)"}`, padding: "11px 14px", fontSize: 12.5, fontWeight: 600, color: banner.ok ? X.deep : "var(--bad)" }}>
           {banner.text}
         </p>
       )}
@@ -605,7 +605,7 @@ export function StateLifeView() {
                         </div>
                       </div>
                       <div style={{ display: "flex", alignItems: "center", justifyContent: isMobile ? "space-between" : "flex-end", gap: 10, flexShrink: 0 }}>
-                        <span style={{ fontSize: isMobile ? 15 : 14, fontWeight: 800, color: entry.amount < 0 ? "#a8483c" : X.ink, fontVariantNumeric: "tabular-nums" }}>
+                        <span style={{ fontSize: isMobile ? 15 : 14, fontWeight: 800, color: entry.amount < 0 ? "var(--bad)" : X.ink, fontVariantNumeric: "tabular-nums" }}>
                           {formatMoney(entry.received ? entry.received.amount : entry.amount)}
                         </span>
                         {entry.received ? (
@@ -674,7 +674,7 @@ export function StateLifeView() {
                 Keep it
               </button>
               <button type="button" disabled={busyId === deleting.id} onClick={() => void removePolicy(deleting)}
-                style={{ borderRadius: 10, border: "none", background: "#a8483c", color: "#fff", padding: "10px 20px", fontSize: 13.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: busyId === deleting.id ? 0.5 : 1 }}>
+                style={{ borderRadius: 10, border: "none", background: "var(--bad)", color: "#fff", padding: "10px 20px", fontSize: 13.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: busyId === deleting.id ? 0.5 : 1 }}>
                 {busyId === deleting.id ? "Deleting…" : "Delete"}
               </button>
             </div>
@@ -685,7 +685,7 @@ export function StateLifeView() {
           {(() => {
             const position = slabPosition(deleting, deleting.slabReceipts, deleting.rates);
             return position.received > 0 ? (
-              <p style={{ marginTop: 10, borderRadius: 10, background: "#fdf5e6", border: "1px solid #ecdcae", padding: "11px 13px", fontSize: 12.5, fontWeight: 600, color: "#8a6321", lineHeight: 1.6 }}>
+              <p style={{ marginTop: 10, borderRadius: 10, background: "var(--warn-wash)", border: "1px solid var(--accent-edge)", padding: "11px 13px", fontSize: 12.5, fontWeight: 600, color: "var(--accent-ink)", lineHeight: 1.6 }}>
                 {formatMoney(position.received)} has already been received against this policy. Deleting it takes that money
                 back out of the account it landed in — otherwise the account would show income arriving for a record that no
                 longer exists.
@@ -840,7 +840,7 @@ function ReceiveSlab({ policy, slab, due, accounts, getIdToken, onClose, onDone 
       {/* Part payments are real — the sheet's own descriptions say "5K PENDING",
           "22K PENDING" — so a smaller figure is allowed and a larger one is not. */}
       {over && (
-        <p role="alert" style={{ borderRadius: 10, border: "1px solid #f0c4bd", background: "#fdeeec", padding: "10px 12px", fontSize: 12.5, fontWeight: 600, color: "#a33a29" }}>
+        <p role="alert" style={{ borderRadius: 10, border: "1px solid var(--bad-edge)", background: "var(--bad-wash)", padding: "10px 12px", fontSize: 12.5, fontWeight: 600, color: "var(--bad)" }}>
           The slab is {formatMoney(due)}. You cannot receive more than that.
         </p>
       )}
@@ -849,7 +849,7 @@ function ReceiveSlab({ policy, slab, due, accounts, getIdToken, onClose, onDone 
           {formatMoney(due - typed)} of this slab stays outstanding.
         </p>
       )}
-      {error && <p role="alert" style={{ color: "#a33a29", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
+      {error && <p role="alert" style={{ color: "var(--bad)", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
     </OverlayPanel>
   );
 }
@@ -996,21 +996,21 @@ function PolicyForm({ policy, defaults, onClose, getIdToken, onSaved }: {
           {preview.slabs.map((entry) => (
             <div key={entry.slab} style={{ background: "#fff", border: `1px solid ${X.line}`, borderRadius: 10, padding: "9px 11px" }}>
               <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.8px", textTransform: "uppercase", color: X.faint }}>{entry.short}</div>
-              <div style={{ fontSize: 15, fontWeight: 800, color: entry.amount < 0 ? "#a8483c" : X.ink, marginTop: 3, fontVariantNumeric: "tabular-nums" }}>
+              <div style={{ fontSize: 15, fontWeight: 800, color: entry.amount < 0 ? "var(--bad)" : X.ink, marginTop: 3, fontVariantNumeric: "tabular-nums" }}>
                 {formatMoney(entry.amount)}
               </div>
             </div>
           ))}
         </div>
         {preview.slabs[0].amount < 0 && (
-          <p style={{ marginTop: 9, fontSize: 11.5, fontWeight: 600, color: "#8a6321", lineHeight: 1.6 }}>
+          <p style={{ marginTop: 9, fontSize: 11.5, fontWeight: 600, color: "var(--accent-ink)", lineHeight: 1.6 }}>
             The discount is more than the 30% and 10% together, so this policy earns nothing on that slab. The sheet has
             rows like this — it is recorded as it is, not rounded up to zero.
           </p>
         )}
       </div>
 
-      {error && <p role="alert" style={{ color: "#a33a29", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
+      {error && <p role="alert" style={{ color: "var(--bad)", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
     </OverlayPanel>
   );
 }
@@ -1148,12 +1148,12 @@ function RatesForm({ rates, getIdToken, onClose, onSaved }: {
         </p>
       </div>
 
-      <p style={{ borderRadius: 10, background: "#fdf5e6", border: "1px solid #ecdcae", padding: "11px 13px", fontSize: 12.5, fontWeight: 600, color: "#8a6321", lineHeight: 1.6 }}>
+      <p style={{ borderRadius: 10, background: "var(--warn-wash)", border: "1px solid var(--accent-edge)", padding: "11px 13px", fontSize: 12.5, fontWeight: 600, color: "var(--accent-ink)", lineHeight: 1.6 }}>
         Policies already recorded keep the rates they were written at — nothing here restates a commission that has
         already been earned or banked. To change one policy, open it and edit its own rates.
       </p>
 
-      {error && <p role="alert" style={{ color: "#a33a29", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
+      {error && <p role="alert" style={{ color: "var(--bad)", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
     </OverlayPanel>
   );
 }

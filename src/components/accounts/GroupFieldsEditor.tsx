@@ -121,7 +121,7 @@ export function GroupFieldsEditor({
               </select>
               <button type="button" aria-label={`Remove ${row.label || "field"}`}
                 onClick={() => (row.key ? patch(row, { archived: true }) : setRows((list) => list.filter((r) => r !== row)))}
-                style={{ width: 38, height: 38, flexShrink: 0, borderRadius: 10, border: `1px solid ${X.line}`, background: "#fff", color: "#a8483c", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                style={{ width: 38, height: 38, flexShrink: 0, borderRadius: 10, border: `1px solid ${X.line}`, background: "#fff", color: "var(--bad)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <Glyph d={ICON.cross} size={14} />
               </button>
               </div>
@@ -193,7 +193,7 @@ function AccountLinks({
   ];
   const toggle = (list: string[], value: string) => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
   const chip = (active: boolean): React.CSSProperties => ({
-    borderRadius: 999, border: `1px solid ${active ? X.deep : X.line}`, background: active ? "#e3f1ef" : "#fff",
+    borderRadius: 999, border: `1px solid ${active ? X.deep : X.line}`, background: active ? "var(--brand-wash)" : "#fff",
     color: active ? X.deep : X.muted, padding: "6px 11px", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
   });
   const kindsInUse = ACCOUNT_KINDS.filter((kind) => accounts.some((account) => account.kind === kind));

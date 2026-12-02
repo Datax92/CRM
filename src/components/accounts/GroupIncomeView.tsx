@@ -94,19 +94,19 @@ export function GroupIncomeView() {
   const best = [...group.months].sort((a, b) => b.shown.remaining - a.shown.remaining)[0];
 
   const statCards: StatCard[] = [
-    { label: "Made", value: money(yearTotals.income), note: `${year}, every income account`, pill: `${year}`, tone: "good", pct: 100, color: "#2f7d78", accent: "#4fa39c", icon: ICON.bars },
+    { label: "Made", value: money(yearTotals.income), note: `${year}, every income account`, pill: `${year}`, tone: "good", pct: 100, color: "var(--brand)", accent: "var(--brand-2)", icon: ICON.bars },
     {
       label: "Spent", value: money(yearTotals.spent), note: "office, personal and every field",
       pill: yearTotals.income ? `${Math.round((yearTotals.spent / yearTotals.income) * 100)}%` : null, tone: "warn",
       pct: yearTotals.income ? Math.min(100, Math.round((yearTotals.spent / yearTotals.income) * 100)) : 0,
-      color: "#a5762a", accent: "#c99a2e", icon: ICON.receipt,
+      color: "var(--warn)", accent: "var(--accent)", icon: ICON.receipt,
     },
     {
       label: "Remaining", value: money(yearTotals.remaining),
       note: best && best.shown.remaining > 0 ? `best month ${monthName(best.monthKey)}` : "made minus spent",
       pill: `${closedCount}/12 closed`, tone: yearTotals.remaining < 0 ? "bad" : "good",
       pct: Math.round((closedCount / 12) * 100),
-      color: yearTotals.remaining < 0 ? "#a8483c" : "#1f5c58", accent: "#2f7d78", icon: ICON.wallet,
+      color: yearTotals.remaining < 0 ? "var(--bad)" : "var(--brand-dk)", accent: "var(--brand)", icon: ICON.wallet,
     },
   ];
 
@@ -127,8 +127,8 @@ export function GroupIncomeView() {
         }}
       >
         {column.note && <span aria-hidden style={{ color: X.faint, display: "inline-flex" }}><Glyph d={NOTE} size={11} /></span>}
-        {column.overridden && !closed && <span style={{ fontSize: 9, fontWeight: 900, color: "#a5762a" }}>✎</span>}
-        {value ? money(value) : <span style={{ color: "#c3d5d3" }}>–</span>}
+        {column.overridden && !closed && <span style={{ fontSize: 9, fontWeight: 900, color: "var(--warn)" }}>✎</span>}
+        {value ? money(value) : <span style={{ color: "var(--rule-2)" }}>–</span>}
       </button>
     );
   };
@@ -153,12 +153,12 @@ export function GroupIncomeView() {
     })),
     {
       key: "totalExpense", header: "Total expense", align: "right", tone: "expense",
-      render: (month) => (month.shown.spent ? money(month.shown.spent) : <span style={{ color: "#c3d5d3" }}>–</span>),
+      render: (month) => (month.shown.spent ? money(month.shown.spent) : <span style={{ color: "var(--rule-2)" }}>–</span>),
       total: money(yearTotals.spent),
     },
     {
       key: "remaining", header: "Remaining", align: "right", tone: "net",
-      render: (month) => (month.shown.income || month.shown.spent ? <span style={{ color: month.shown.remaining < 0 ? "#a8483c" : undefined }}>{money(month.shown.remaining)}</span> : <span style={{ color: "#c3d5d3" }}>–</span>),
+      render: (month) => (month.shown.income || month.shown.spent ? <span style={{ color: month.shown.remaining < 0 ? "var(--bad)" : undefined }}>{money(month.shown.remaining)}</span> : <span style={{ color: "var(--rule-2)" }}>–</span>),
       total: money(yearTotals.remaining),
     },
     {
@@ -166,7 +166,7 @@ export function GroupIncomeView() {
       render: (month) => (
         <button type="button"
           onClick={(event) => { event.stopPropagation(); if (month.doc?.status !== "CLOSED") setDescribing(month); }}
-          style={{ border: "none", background: "transparent", padding: 0, font: "inherit", textAlign: "left", cursor: month.doc?.status === "CLOSED" ? "default" : "pointer", color: month.doc?.description ? X.body : "#c3d5d3", fontWeight: 500, maxWidth: 260, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+          style={{ border: "none", background: "transparent", padding: 0, font: "inherit", textAlign: "left", cursor: month.doc?.status === "CLOSED" ? "default" : "pointer", color: month.doc?.description ? X.body : "var(--rule-2)", fontWeight: 500, maxWidth: 260, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
           {month.doc?.description ?? "Add a note"}
         </button>
       ),
@@ -297,7 +297,7 @@ export function GroupIncomeView() {
                 <span style={{ display: "flex", flexDirection: "column", gap: 2, textAlign: "left" }}>
                   <span style={{ fontSize: 14, fontWeight: 700, color: X.ink }}>
                     {column.label}
-                    {column.overridden && <span style={{ marginLeft: 6, fontSize: 11, color: "#a5762a" }}>edited</span>}
+                    {column.overridden && <span style={{ marginLeft: 6, fontSize: 11, color: "var(--warn)" }}>edited</span>}
                   </span>
                   {column.note && (
                     <span style={{ fontSize: 12.5, fontWeight: 600, color: X.body, overflowWrap: "anywhere" }}>{column.note}</span>
@@ -309,14 +309,14 @@ export function GroupIncomeView() {
                     })()}
                   </span>
                 </span>
-                <span style={{ fontSize: 14, fontWeight: 800, color: column.type === "INCOME" ? X.deep : "#8a6321", fontVariantNumeric: "tabular-nums" }}>
+                <span style={{ fontSize: 14, fontWeight: 800, color: column.type === "INCOME" ? X.deep : "var(--accent-ink)", fontVariantNumeric: "tabular-nums" }}>
                   {money(opened.shown.column(column.key))}
                 </span>
               </button>
             ))}
             <div style={{ display: "flex", justifyContent: "space-between", padding: "12px 2px 2px", fontSize: 15, fontWeight: 800 }}>
               <span style={{ color: X.ink }}>Remaining</span>
-              <span style={{ color: opened.shown.remaining < 0 ? "#a8483c" : X.darkest, fontVariantNumeric: "tabular-nums" }}>{money(opened.shown.remaining)}</span>
+              <span style={{ color: opened.shown.remaining < 0 ? "var(--bad)" : X.darkest, fontVariantNumeric: "tabular-nums" }}>{money(opened.shown.remaining)}</span>
             </div>
           </OverlayCard>
           {opened.doc?.status !== "CLOSED" && (
@@ -482,11 +482,11 @@ function CellDetail({ month, column, getIdToken, onClose, onSaved }: {
                   <span style={{ fontSize: 13.5, fontWeight: 700, color: X.ink, overflowWrap: "anywhere" }}>{line.label}</span>
                   <span style={{ fontSize: 11.5, fontWeight: 600, color: X.faint }}>
                     {[line.dayKey, KIND_WORD[line.kind], line.sub].filter(Boolean).join(" · ")}
-                    {line.edited && <span style={{ color: "#a5762a" }}> · edited from {formatMoney(line.auto)}</span>}
+                    {line.edited && <span style={{ color: "var(--warn)" }}> · edited from {formatMoney(line.auto)}</span>}
                   </span>
                 </span>
                 <span style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
-                  <span style={{ fontSize: 14, fontWeight: 800, color: line.amount < 0 ? "#a8483c" : X.ink, fontVariantNumeric: "tabular-nums" }}>{formatMoney(line.amount)}</span>
+                  <span style={{ fontSize: 14, fontWeight: 800, color: line.amount < 0 ? "var(--bad)" : X.ink, fontVariantNumeric: "tabular-nums" }}>{formatMoney(line.amount)}</span>
                   {!closed && line.kind !== "ADDED" && !editing && (
                     <button type="button" onClick={() => setEditingLine({ id: line.id, text: String(line.amount) })}
                       style={{ border: `1px solid ${X.line}`, background: "#fff", borderRadius: 8, padding: "5px 9px", fontSize: 12, fontWeight: 700, color: X.deep, cursor: "pointer", fontFamily: "inherit" }}>

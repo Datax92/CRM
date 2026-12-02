@@ -148,7 +148,7 @@ export function AmanatSheetView() {
       note: `${entries.filter((e) => e.type === "RECEIVED").length} trust deposit${entries.filter((e) => e.type === "RECEIVED").length === 1 ? "" : "s"}`,
       pill: null,
       pct: 100,
-      color: "#141f1e",
+      color: "var(--ink)",
       accent: X.teal,
       icon: IN_ICON,
     },
@@ -158,8 +158,8 @@ export function AmanatSheetView() {
       note: totals.totalExpenses > 0 ? `${Math.round((totals.totalPaid / totals.totalExpenses) * 100)}% of obligations paid` : "No disbursements yet",
       pill: totals.totalExpenses > 0 ? `${Math.round((totals.totalPaid / totals.totalExpenses) * 100)}%` : null,
       pct: totals.totalExpenses > 0 ? Math.min(100, Math.round((totals.totalPaid / totals.totalExpenses) * 100)) : 0,
-      color: "#b4524a",
-      accent: "#c0574a",
+      color: "var(--bad)",
+      accent: "var(--bad)",
       icon: OUT_ICON,
       tone: "bad",
     },
@@ -171,8 +171,8 @@ export function AmanatSheetView() {
         : "Nothing paid from Amanat yet",
       pill: usage.lines.length > 0 ? `${usage.lines.length}` : null,
       pct: totals.totalReceived > 0 ? Math.max(0, Math.min(100, Math.round((usage.used / totals.totalReceived) * 100))) : 0,
-      color: usage.used > 0 ? "#3f7ea3" : X.deep,
-      accent: "#3f7ea3",
+      color: usage.used > 0 ? "var(--brand-2)" : X.deep,
+      accent: "var(--brand-2)",
       icon: "M3 7h18v12H3zM16 13h2",
       onClick: () => setTab("USED"),
     },
@@ -195,8 +195,8 @@ export function AmanatSheetView() {
         : `${formatMoney(totals.trustBalance)} still owed back to the people who placed it`,
       pill: inHand >= 0 ? "In hand" : "Deficit",
       pct: totals.totalReceived > 0 ? Math.max(0, Math.min(100, Math.round((inHand / totals.totalReceived) * 100))) : 0,
-      color: inHand >= 0 ? X.deep : "#b4524a",
-      accent: inHand >= 0 ? X.deep : "#c0574a",
+      color: inHand >= 0 ? X.deep : "var(--bad)",
+      accent: inHand >= 0 ? X.deep : "var(--bad)",
       icon: "M3 7h18v12H3zM3 11h18M7 15h4",
       tone: inHand >= 0 ? "good" : "bad",
     },
@@ -205,7 +205,7 @@ export function AmanatSheetView() {
   const activeAccounts = useMemo(() => accounts.filter((a) => a.status !== "ARCHIVED"), [accounts]);
 
   return (
-    <div style={{ fontFamily: "Manrope, var(--font-directory), system-ui, sans-serif", letterSpacing: "-0.01em", color: "#22302f" }}>
+    <div style={{ fontFamily: "Manrope, var(--font-directory), system-ui, sans-serif", letterSpacing: "-0.01em", color: "var(--ink)" }}>
       {/* Back link */}
       <Link href="/admin/accounts" style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 13, fontWeight: 700, color: X.deep, textDecoration: "none", marginBottom: 12 }}>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -268,7 +268,7 @@ export function AmanatSheetView() {
       </div>
 
       {banner && (
-        <div style={{ marginBottom: 14, padding: "11px 16px", borderRadius: 12, background: "#e8f5f3", border: "1px solid #bfe0dc", color: X.deep, fontSize: 13, fontWeight: 600 }}>
+        <div style={{ marginBottom: 14, padding: "11px 16px", borderRadius: 12, background: "var(--brand-wash)", border: "1px solid var(--brand-edge)", color: X.deep, fontSize: 13, fontWeight: 600 }}>
           {banner}
         </div>
       )}
@@ -290,7 +290,7 @@ export function AmanatSheetView() {
                 padding: "11px 16px", borderRadius: 14, background: "#fff", border: `1px solid ${X.line}`, textDecoration: "none",
               }}
             >
-              <span style={{ width: 34, height: 34, borderRadius: 11, background: "#e8f5f3", color: X.deep, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+              <span style={{ width: 34, height: 34, borderRadius: 11, background: "var(--brand-wash)", color: X.deep, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                 <Wallet size={16} />
               </span>
               <span style={{ minWidth: 0 }}>
@@ -299,7 +299,7 @@ export function AmanatSheetView() {
                 </span>
                 <span style={{ display: "block", fontSize: 11.5, fontWeight: 600, color: X.muted }}>Account · open statement</span>
               </span>
-              <span style={{ marginLeft: "auto", paddingLeft: 10, fontSize: 15, fontWeight: 800, color: balance < 0 ? "#b4524a" : X.deep, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
+              <span style={{ marginLeft: "auto", paddingLeft: 10, fontSize: 15, fontWeight: 800, color: balance < 0 ? "var(--bad)" : X.deep, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
                 {formatMoney(balance)}
               </span>
             </Link>
@@ -356,7 +356,7 @@ export function AmanatSheetView() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={tab === "USED" ? "Search what was paid..." : "Search by party, title, or purpose..."}
-              style={{ flex: 1, minWidth: 0, border: "none", outline: "none", background: "transparent", fontSize: 13.5, fontWeight: 500, color: "#22302f", fontFamily: "inherit" }}
+              style={{ flex: 1, minWidth: 0, border: "none", outline: "none", background: "transparent", fontSize: 13.5, fontWeight: 500, color: "var(--ink)", fontFamily: "inherit" }}
             />
           </div>
 
@@ -399,7 +399,7 @@ export function AmanatSheetView() {
                   padding: "14px 20px", borderBottom: `1px solid ${X.rowLine}`, textDecoration: "none",
                 }}
               >
-                <div style={{ width: 40, height: 40, borderRadius: 13, display: "flex", alignItems: "center", justifyContent: "center", background: out ? "#eff6fb" : "#e8f5f3", color: out ? "#3f7ea3" : X.deep }}>
+                <div style={{ width: 40, height: 40, borderRadius: 13, display: "flex", alignItems: "center", justifyContent: "center", background: out ? "#eff6fb" : "var(--brand-wash)", color: out ? "var(--brand-2)" : X.deep }}>
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                     <path d={out ? OUT_ICON : IN_ICON} />
                   </svg>
@@ -413,7 +413,7 @@ export function AmanatSheetView() {
                     {t.note ? ` · ${t.note}` : ""}
                   </div>
                 </div>
-                <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: "-0.4px", color: out ? "#b4524a" : X.deep, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
+                <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: "-0.4px", color: out ? "var(--bad)" : X.deep, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
                   {out ? "−" : "+"}{formatMoney(t.amount)}
                 </div>
               </Link>
@@ -458,8 +458,8 @@ export function AmanatSheetView() {
                   style={{
                     width: 40, height: 40, borderRadius: 13,
                     display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
-                    background: isReceived ? "#e8f5f3" : "#fdf5e6",
-                    color: isReceived ? X.deep : "#a5762a",
+                    background: isReceived ? "var(--brand-wash)" : "var(--warn-wash)",
+                    color: isReceived ? X.deep : "var(--warn)",
                   }}
                 >
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -476,19 +476,19 @@ export function AmanatSheetView() {
                     <span style={{
                       flexShrink: 0, padding: "2px 9px", borderRadius: 999, fontSize: 10.5, fontWeight: 700, letterSpacing: "0.3px", whiteSpace: "nowrap",
                       background: isReceived
-                        ? "#e8f5f3"
+                        ? "var(--brand-wash)"
                         : state === "PAID"
-                          ? "#e8f5f3"
+                          ? "var(--brand-wash)"
                           : state === "PART"
                             ? "#eff6fb"
-                            : "#fdeeec",
+                            : "var(--bad-wash)",
                       color: isReceived
                         ? X.deep
                         : state === "PAID"
                           ? X.deep
                           : state === "PART"
-                            ? "#3f7ea3"
-                            : "#c0574a",
+                            ? "var(--brand-2)"
+                            : "var(--bad)",
                     }}>
                       {isReceived ? "Trust Received" : state === "PAID" ? "Paid" : state === "PART" ? "Part Paid" : "Unpaid"}
                     </span>
@@ -512,7 +512,7 @@ export function AmanatSheetView() {
                         <div style={{ height: 6, borderRadius: 999, background: X.track, overflow: "hidden" }}>
                           <div style={{
                             height: "100%", borderRadius: 999, width: `${Math.max(4, pct)}%`,
-                            background: state === "PAID" ? X.deep : "#a5762a"
+                            background: state === "PAID" ? X.deep : "var(--warn)"
                           }} />
                         </div>
                       </div>
@@ -524,13 +524,13 @@ export function AmanatSheetView() {
                 <div style={{ textAlign: "right", minWidth: 100 }}>
                   <div style={{
                     fontSize: 16, fontWeight: 800, letterSpacing: "-0.4px",
-                    color: isReceived ? X.deep : "#b4524a",
+                    color: isReceived ? X.deep : "var(--bad)",
                     fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap"
                   }}>
                     {isReceived ? `+${formatMoney(e.amount)}` : formatMoney(e.amount)}
                   </div>
                   {isReceived && outNow > 0 && (
-                    <div style={{ fontSize: 11, fontWeight: 600, color: "#3f7ea3", fontVariantNumeric: "tabular-nums", marginTop: 2, whiteSpace: "nowrap" }}>
+                    <div style={{ fontSize: 11, fontWeight: 600, color: "var(--brand-2)", fontVariantNumeric: "tabular-nums", marginTop: 2, whiteSpace: "nowrap" }}>
                       {formatMoney(outNow)} out in rounds · {formatMoney(inHandNow)} in hand
                     </div>
                   )}
@@ -676,7 +676,7 @@ export function AmanatSheetView() {
                       <div style={{ fontSize: 13, fontWeight: 700, color: X.ink }}>{leg.accountName || "Account"}</div>
                       <div style={{ fontSize: 11.5, color: X.muted }}>{leg.dayKey} {leg.note ? `· ${leg.note}` : ""}</div>
                     </div>
-                    <div style={{ fontSize: 14, fontWeight: 800, color: "#b4524a" }}>
+                    <div style={{ fontSize: 14, fontWeight: 800, color: "var(--bad)" }}>
                       -{formatMoney(leg.amount)}
                     </div>
                   </div>
@@ -852,7 +852,7 @@ function AmanatFormModal({
             style={{
               flex: 1, padding: "8px 12px", borderRadius: 9, border: "none",
               background: type === "EXPENSE" ? "#fff" : "transparent",
-              color: type === "EXPENSE" ? "#b4524a" : X.muted,
+              color: type === "EXPENSE" ? "var(--bad)" : X.muted,
               fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit"
             }}
           >

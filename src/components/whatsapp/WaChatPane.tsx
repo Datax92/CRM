@@ -325,7 +325,7 @@ function Bubble({ m }: { m: WaMessage }) {
           {m.source === 'history' ? <span>imported ·</span> : null}
           {clock(m.timestamp)}
           {out ? (
-            m.status === 'read' ? <CheckCheck size={14} color="#3f7ea3" aria-label="Read" /> : m.status === 'delivered' ? <CheckCheck size={14} aria-label="Delivered" /> : <Check size={14} aria-label="Sent" />
+            m.status === 'read' ? <CheckCheck size={14} color="var(--brand-2)" aria-label="Read" /> : m.status === 'delivered' ? <CheckCheck size={14} aria-label="Delivered" /> : <Check size={14} aria-label="Sent" />
           ) : null}
         </div>
       </div>

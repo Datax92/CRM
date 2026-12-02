@@ -334,7 +334,7 @@ export function InvestmentWithXView({ initialView }: { initialView?: "ROUNDS" | 
         // of it already back (owner, 2026-09-26). The lifetime figure is the note.
         label: "Invested Now", value: money(stillOut),
         note: `${pending.rounds} of ${totals.rounds} round${totals.rounds === 1 ? "" : "s"} out · click for account sources breakdown`,
-        pill: `${pending.rounds} out`, pct: pct(stillOut, totals.amount), color: "#141f1e", accent: "#3f8f8a", icon: ICON.wallet,
+        pill: `${pending.rounds} out`, pct: pct(stillOut, totals.amount), color: "var(--ink)", accent: "var(--brand)", icon: ICON.wallet,
         onClick: () => setViewingCapitalSummary(true),
       },
       {
@@ -343,19 +343,19 @@ export function InvestmentWithXView({ initialView }: { initialView?: "ROUNDS" | 
           ? `${money(pending.net)} still to come from ${pending.rounds} round${pending.rounds === 1 ? "" : "s"}${pending.overdue ? ` · ${pending.overdue} overdue` : ""}`
           : "every round received",
         pill: `${pct(receivedNet, totals.netProfit)}%`, tone: pending.overdue ? "warn" : "good", pct: pct(receivedNet, totals.netProfit),
-        color: "#2f7d78", accent: "#4fa39c", icon: ICON.bars,
+        color: "var(--brand)", accent: "var(--brand-2)", icon: ICON.bars,
       },
       {
         label: "Shares Paid", value: money(totals.totalShares),
         note: (book?.columns ?? []).filter((c) => totals.shares[c.key]).map((c) => c.label).join(", ") || "none yet",
         pill: `${pct(totals.totalShares, totals.profit)}%`, tone: "warn", pct: pct(totals.totalShares, totals.profit),
-        color: "#a5762a", accent: "#c99a2e", icon: ICON.user,
+        color: "var(--warn)", accent: "var(--accent)", icon: ICON.user,
       },
       {
         label: "Left To Spend", value: money(balance),
         note: spent > 0 ? `${money(spent)} already paid out` : "nothing paid out of it yet",
         pill: "In hand", tone: balance > 0 ? "good" : "warn", pct: pct(balance, totals.netProfit),
-        color: balance < 0 ? "#a8483c" : "#2f7d78", accent: "#4fa39c", icon: ICON.wallet,
+        color: balance < 0 ? "var(--bad)" : "var(--brand)", accent: "var(--brand-2)", icon: ICON.wallet,
       },
     ];
   }, [totals, balance, spent, book, stillOut, pending, receivedNet]);
@@ -437,10 +437,10 @@ export function InvestmentWithXView({ initialView }: { initialView?: "ROUNDS" | 
       key: "from", header: "From",
       render: (r) => r.funding.length
         ? <span style={{ fontWeight: 600, color: X.body }}>{fundingNames(r, ledger.accounts)}</span>
-        : <span style={{ color: "#c3d5d3" }}>–</span>,
+        : <span style={{ color: "var(--rule-2)" }}>–</span>,
     },
     { key: "date", header: "Date", render: (r) => r.dayKey },
-    { key: "return", header: "Return date", render: (r) => r.returnDayKey ?? <span style={{ color: "#c3d5d3" }}>–</span> },
+    { key: "return", header: "Return date", render: (r) => r.returnDayKey ?? <span style={{ color: "var(--rule-2)" }}>–</span> },
     {
       key: "received", header: "Received",
       render: (r) => (
@@ -832,7 +832,7 @@ function ReceivedCell({ round, onToggle }: { round: Round; onToggle: () => void 
       role="group"
       aria-label="Received"
       onClick={(event) => event.stopPropagation()}
-      style={{ display: "inline-flex", gap: 2, padding: 2, borderRadius: 999, background: "#eef4f3", whiteSpace: "nowrap" }}
+      style={{ display: "inline-flex", gap: 2, padding: 2, borderRadius: 999, background: "var(--paper-2)", whiteSpace: "nowrap" }}
     >
       {sides.map((side) => (
         <button
@@ -899,7 +899,7 @@ function ReinvestChooser({ round, fromBook, books, onClose, onContinue }: {
   const [withProfit, setWithProfit] = useState(false);
   const total = round.amount + (withProfit ? Math.max(0, round.netProfit) : 0);
   const chip = (active: boolean): React.CSSProperties => ({
-    borderRadius: 12, border: `1px solid ${active ? X.deep : X.line}`, background: active ? "#e3f1ef" : "#fff",
+    borderRadius: 12, border: `1px solid ${active ? X.deep : X.line}`, background: active ? "var(--brand-wash)" : "#fff",
     color: active ? X.deep : X.body, padding: "10px 14px", fontSize: 13.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", textAlign: "left",
   });
 
@@ -1136,7 +1136,7 @@ function RoundForm({ book, round, prefill, accounts, balances, amanatEntries, ra
           disabled={Boolean(fundingError)}
           submitLabel={round ? "Save round" : prefill ? "Reinvest" : "Add round"}
           left={
-            <span style={{ fontSize: 12.5, fontWeight: 700, color: preview.netProfit < 0 ? "#a8483c" : X.deep }}>
+            <span style={{ fontSize: 12.5, fontWeight: 700, color: preview.netProfit < 0 ? "var(--bad)" : X.deep }}>
               Net {formatMoney(preview.netProfit)}
             </span>
           }
@@ -1212,7 +1212,7 @@ function RoundForm({ book, round, prefill, accounts, balances, amanatEntries, ra
                     onChange={(e) => { const v = e.target.value; setLine(index, { amount: v }); }} style={field} />
                   <button type="button" aria-label="Remove this account"
                     onClick={() => setLines((rows) => rows.filter((_, i) => i !== index))}
-                    style={{ width: 38, height: 38, borderRadius: 10, border: `1px solid ${X.line}`, background: "#fff", color: "#a8483c", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    style={{ width: 38, height: 38, borderRadius: 10, border: `1px solid ${X.line}`, background: "#fff", color: "var(--bad)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
                     <Glyph d={ICON.cross} size={14} />
                   </button>
                 </>
@@ -1235,8 +1235,8 @@ function RoundForm({ book, round, prefill, accounts, balances, amanatEntries, ra
         </div>
 
         <div style={{ marginTop: 12, padding: "11px 13px", borderRadius: 12, fontSize: 12.5, fontWeight: 600, lineHeight: 1.5,
-          background: fundingError ? "#fdeeec" : funding.lines.length ? "#eef7f5" : "#f4f7f7",
-          color: fundingError ? "#a8483c" : funding.lines.length ? X.darkest : X.muted }}>
+          background: fundingError ? "var(--bad-wash)" : funding.lines.length ? "var(--brand-wash)" : "var(--paper-2)",
+          color: fundingError ? "var(--bad)" : funding.lines.length ? X.darkest : X.muted }}>
           {fundingError
             ? fundingError
             : funding.lines.length === 0
@@ -1263,11 +1263,11 @@ function RoundForm({ book, round, prefill, accounts, balances, amanatEntries, ra
             ))}
           </FormGrid>
         )}
-        <div style={{ display: "flex", justifyContent: "space-between", gap: 10, marginTop: 12, padding: "11px 13px", borderRadius: 12, background: preview.netProfit < 0 ? "#fdeeec" : "#eef7f5", fontSize: 13, fontWeight: 700 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", gap: 10, marginTop: 12, padding: "11px 13px", borderRadius: 12, background: preview.netProfit < 0 ? "var(--bad-wash)" : "var(--brand-wash)", fontSize: 13, fontWeight: 700 }}>
           <span style={{ color: X.muted }}>
             {formatMoney(preview.base)} − {formatMoney(preview.totalShares)} shares
           </span>
-          <span style={{ color: preview.netProfit < 0 ? "#a8483c" : X.darkest, fontVariantNumeric: "tabular-nums" }}>
+          <span style={{ color: preview.netProfit < 0 ? "var(--bad)" : X.darkest, fontVariantNumeric: "tabular-nums" }}>
             = {formatMoney(preview.netProfit)} net
           </span>
         </div>
@@ -1281,7 +1281,7 @@ function RoundForm({ book, round, prefill, accounts, balances, amanatEntries, ra
       <FormError text={error} />
       {onDelete && (
         <button type="button" onClick={onDelete}
-          style={{ alignSelf: "flex-start", borderRadius: 10, border: "1px solid #f0dcd8", background: "#fff", color: "#a8483c", padding: "9px 14px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
+          style={{ alignSelf: "flex-start", borderRadius: 10, border: "1px solid var(--bad-edge)", background: "#fff", color: "var(--bad)", padding: "9px 14px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
           Delete this round
         </button>
       )}
@@ -1362,7 +1362,7 @@ function BookForm({ book, hasRounds, getIdToken, onClose, onSaved, onDeleted }: 
           left={
             book && !hasRounds ? (
               <button type="button" onClick={() => void remove()} disabled={busy}
-                style={{ borderRadius: 10, border: "1px solid #f0dcd8", background: "#fff", color: "#a8483c", padding: "9px 14px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
+                style={{ borderRadius: 10, border: "1px solid var(--bad-edge)", background: "#fff", color: "var(--bad)", padding: "9px 14px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
                 Delete book
               </button>
             ) : null
@@ -1395,7 +1395,7 @@ function BookForm({ book, hasRounds, getIdToken, onClose, onSaved, onDeleted }: 
                 style={{ ...field, flex: 1 }} />
               <button type="button" aria-label={`Remove ${column.label || "column"}`}
                 onClick={() => setColumns((rows) => rows.filter((_, i) => i !== index))}
-                style={{ width: 38, height: 38, flexShrink: 0, borderRadius: 10, border: `1px solid ${X.line}`, background: "#fff", color: "#a8483c", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                style={{ width: 38, height: 38, flexShrink: 0, borderRadius: 10, border: `1px solid ${X.line}`, background: "#fff", color: "var(--bad)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <Glyph d={ICON.cross} size={14} />
               </button>
             </div>

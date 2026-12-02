@@ -204,20 +204,20 @@ export function PayrollView() {
       {
         label: "On The Payroll", value: String(totals.people),
         note: `${formatMoney(totals.gross)} before deductions`,
-        pill: monthLabel(monthKey), pct: 100, color: "#141f1e", accent: "#3f8f8a", icon: ICON.user,
+        pill: monthLabel(monthKey), pct: 100, color: "var(--ink)", accent: "var(--brand)", icon: ICON.user,
       },
       {
         label: "Commission", value: formatMoney(totals.commission),
         note: "from finalised deal splits", pill: `${pct(totals.commission, totals.gross)}%`,
         tone: "good", pct: pct(totals.commission, totals.gross),
-        color: "#2f7d78", accent: "#4fa39c", icon: ICON.bars,
+        color: "var(--brand)", accent: "var(--brand-2)", icon: ICON.bars,
       },
       {
         label: "Attendance Deductions", value: formatMoney(totals.deductions),
         note: "late and absent days, by Attendance Settings",
         pill: `${pct(totals.deductions, totals.gross)}%`, tone: "warn",
         pct: pct(totals.deductions, totals.gross),
-        color: "#a5762a", accent: "#c99a2e", icon: ICON.clock,
+        color: "var(--warn)", accent: "var(--accent)", icon: ICON.clock,
       },
       {
         label: totals.outstanding > 0 ? "Left To Pay" : "Paid",
@@ -228,7 +228,7 @@ export function PayrollView() {
         pill: totals.outstanding > 0 ? "Owing" : "Settled",
         tone: totals.outstanding > 0 ? "warn" : "good",
         pct: pct(totals.paid, totals.net),
-        color: totals.outstanding > 0 ? "#a5762a" : "#2f7d78", accent: "#4fa39c", icon: ICON.wallet,
+        color: totals.outstanding > 0 ? "var(--warn)" : "var(--brand)", accent: "var(--brand-2)", icon: ICON.wallet,
       },
     ];
   }, [totals, monthKey, unpaidPeople]);
@@ -403,7 +403,7 @@ export function PayrollView() {
       </ExpenseHero>
 
       {banner && (
-        <p role="status" style={{ borderRadius: 12, background: banner.ok ? "#e8f5f3" : "#fdeeec", border: `1px solid ${banner.ok ? "#bfe0dc" : "#f0c4bd"}`, padding: "11px 14px", fontSize: 12.5, fontWeight: 600, color: banner.ok ? X.deep : "#a33a29" }}>
+        <p role="status" style={{ borderRadius: 12, background: banner.ok ? "var(--brand-wash)" : "var(--bad-wash)", border: `1px solid ${banner.ok ? "var(--brand-edge)" : "var(--bad-edge)"}`, padding: "11px 14px", fontSize: 12.5, fontWeight: 600, color: banner.ok ? X.deep : "var(--bad)" }}>
           {banner.text}
         </p>
       )}
@@ -416,8 +416,8 @@ export function PayrollView() {
       />
 
       {tab === "PAYROLL" && !loading && unsalaried.length > 0 && (
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap", borderRadius: 12, background: "#fdf5e6", border: "1px solid #ecdcae", padding: "12px 15px" }}>
-          <span style={{ fontSize: 12.5, fontWeight: 600, color: "#8a6321", lineHeight: 1.6 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap", borderRadius: 12, background: "var(--warn-wash)", border: "1px solid var(--accent-edge)", padding: "12px 15px" }}>
+          <span style={{ fontSize: 12.5, fontWeight: 600, color: "var(--accent-ink)", lineHeight: 1.6 }}>
             <strong>{unsalaried.length} {unsalaried.length === 1 ? "person has" : "people have"} no salary set</strong>
             {" — "}{unsalaried.slice(0, 4).join(", ")}{unsalaried.length > 4 ? "…" : ""}.
           </span>

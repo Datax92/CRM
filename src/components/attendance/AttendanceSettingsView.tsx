@@ -176,9 +176,9 @@ export function AttendanceSettingsView() {
             padding: "10px 14px",
             fontSize: 13,
             fontWeight: 600,
-            border: `1px solid ${banner.ok ? "#bfe3d2" : "#f0c4bd"}`,
-            background: banner.ok ? "#e4f3ec" : "#fdeeeb",
-            color: banner.ok ? "#1f7a52" : "#a33a29",
+            border: `1px solid ${banner.ok ? "var(--good-edge)" : "var(--bad-edge)"}`,
+            background: banner.ok ? "var(--good-wash)" : "var(--bad-wash)",
+            color: banner.ok ? "var(--good)" : "var(--bad)",
           }}
         >
           {banner.text}

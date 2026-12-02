@@ -31,39 +31,39 @@ import { useIsMobile } from "@/hooks/useIsMobile";
 /* ---- tokens, verbatim from the design files ---------------------------- */
 
 const C = {
-  page: "#eef4f3",
-  ink: "#141f1e",
-  body: "#3c4d4b",
-  muted: "#5b6d6b",
-  label: "#8fa2a0",
-  faint: "#9aacaa",
-  hair: "#c3d5d3",
-  line: "#e2ecea",
-  rowLine: "#f2f7f6",
-  field: "#f4f8f7",
-  tint: "#f2f8f7",
-  teal: "#3f8f8a",
-  tealInk: "#2f7d78",
-  deep: "#1f5c58",
-  tealSoft: "#e4f0ef",
-  spend: "#c0574a",
-  spendInk: "#b4524a",
-  spendTint: "#fdeeec",
+  page: "var(--paper-2)",
+  ink: "var(--ink)",
+  body: "var(--ink-2)",
+  muted: "var(--ink-2)",
+  label: "var(--ink-3)",
+  faint: "var(--ink-3)",
+  hair: "var(--rule-2)",
+  line: "var(--rule)",
+  rowLine: "var(--paper-2)",
+  field: "var(--paper-2)",
+  tint: "var(--brand-wash)",
+  teal: "var(--brand)",
+  tealInk: "var(--brand)",
+  deep: "var(--brand-dk)",
+  tealSoft: "var(--rule)",
+  spend: "var(--bad)",
+  spendInk: "var(--bad)",
+  spendTint: "var(--bad-wash)",
   spendBar: "#fdf7f6",
   spendBorder: "#f5e6e3",
-  spendPill: "#f0dcd8",
+  spendPill: "var(--bad-edge)",
   spendPillInk: "#c08b83",
-  share: "#a9bcba",
+  share: "var(--ink-3)",
 } as const;
 
 /** One per transaction type, from `KIND_META` in both design files. */
 const KIND_META: Record<string, { color: string; tint: string; d: string }> = {
-  EXPENSE: { color: "#c0574a", tint: "#fdeeec", d: "M7 17 17 7M9 7h8v8" },
-  INCOME: { color: "#2f7d78", tint: "#e8f5f3", d: "M17 7 7 17M15 17H7V9" },
-  TRANSFER: { color: "#3f7ea3", tint: "#eef6fb", d: "M4 8h13l-3-3M20 16H7l3 3" },
-  REIMBURSEMENT: { color: "#a5762a", tint: "#fdf5e6", d: "M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" },
-  INVESTMENT: { color: "#3f7ea3", tint: "#eef6fb", d: "M4 16l5-5 4 3 7-8" },
-  ADJUSTMENT: { color: "#5b6d6b", tint: "#f2f7f6", d: "M12 5v14M5 12h14" },
+  EXPENSE: { color: "var(--bad)", tint: "var(--bad-wash)", d: "M7 17 17 7M9 7h8v8" },
+  INCOME: { color: "var(--brand)", tint: "var(--brand-wash)", d: "M17 7 7 17M15 17H7V9" },
+  TRANSFER: { color: "var(--brand-2)", tint: "var(--brand-wash)", d: "M4 8h13l-3-3M20 16H7l3 3" },
+  REIMBURSEMENT: { color: "var(--warn)", tint: "var(--warn-wash)", d: "M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" },
+  INVESTMENT: { color: "var(--brand-2)", tint: "var(--brand-wash)", d: "M4 16l5-5 4 3 7-8" },
+  ADJUSTMENT: { color: "var(--ink-2)", tint: "var(--paper-2)", d: "M12 5v14M5 12h14" },
   LOAN: { color: "#2563eb", tint: "#eff6ff", d: "M17 7 7 17M15 17H7V9" },
 };
 
@@ -464,14 +464,14 @@ export function CommitteeStatement({
   ] as const;
 
   return (
-    <div style={{ fontFamily: "Manrope, var(--font-directory), system-ui, sans-serif", letterSpacing: "-0.01em", color: "#22302f" }}>
+    <div style={{ fontFamily: "Manrope, var(--font-directory), system-ui, sans-serif", letterSpacing: "-0.01em", color: "var(--ink)" }}>
       <Link href="/admin/accounts" style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 13, fontWeight: 700, color: C.tealInk, textDecoration: "none", marginBottom: 12 }}>
         <Icon d="M19 12H5M11 6l-6 6 6 6" size={15} w={2.3} />
         <span style={{ whiteSpace: "nowrap" }}>All accounts</span>
       </Link>
 
       {/* ---- gradient hero, from the Office Expenses banner ---- */}
-      <div style={{ position: "relative", overflow: "hidden", borderRadius: 20, background: "linear-gradient(115deg,#1f5c58 0%,#3f8f8a 66%,#4fa39c 100%)", color: "#fff", padding: "22px 26px", marginBottom: 14 }}>
+      <div style={{ position: "relative", overflow: "hidden", borderRadius: 20, background: "linear-gradient(115deg,var(--brand-dk) 0%,var(--brand) 66%,var(--brand-2) 100%)", color: "#fff", padding: "22px 26px", marginBottom: 14 }}>
         <svg viewBox="0 0 400 170" preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.16 }} aria-hidden>
           <circle cx="356" cy="20" r="78" fill="none" stroke="#fff" strokeWidth="1.2" />
           <circle cx="356" cy="20" r="120" fill="none" stroke="#fff" strokeWidth="1.2" />
@@ -541,7 +541,7 @@ export function CommitteeStatement({
               </div>
               <span style={{
                 flexShrink: 0, padding: "3px 10px", borderRadius: 999, fontSize: 10.5, fontWeight: 700, whiteSpace: "nowrap",
-                ...(s.tone === "up" ? { background: "#e8f5f3", color: C.tealInk }
+                ...(s.tone === "up" ? { background: "var(--brand-wash)", color: C.tealInk }
                   : s.tone === "down" ? { background: C.spendTint, color: C.spendInk }
                     : { background: C.rowLine, color: C.label }),
               }}>{s.pill}</span>
@@ -636,7 +636,7 @@ export function CommitteeStatement({
               <div style={{ display: "flex", alignItems: "center", gap: 9, flex: 1, minWidth: 240, background: C.field, border: `1px solid ${C.line}`, borderRadius: 999, padding: "11px 16px" }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={C.label} strokeWidth="2" aria-hidden><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
                 <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search this statement..."
-                  style={{ flex: 1, minWidth: 0, border: "none", outline: "none", background: "transparent", fontSize: 13.5, fontWeight: 500, color: "#22302f", fontFamily: "inherit" }} />
+                  style={{ flex: 1, minWidth: 0, border: "none", outline: "none", background: "transparent", fontSize: 13.5, fontWeight: 500, color: "var(--ink)", fontFamily: "inherit" }} />
               </div>
             </div>
 
@@ -715,7 +715,7 @@ export function CommitteeStatement({
             {rows.map((t) => {
               const isIncome = t.direction === "IN";
               const m = isIncome
-                ? { color: C.tealInk, tint: "#e8f5f3", d: "M17 7 7 17M15 17H7V9" }
+                ? { color: C.tealInk, tint: "var(--brand-wash)", d: "M17 7 7 17M15 17H7V9" }
                 : (KIND_META[t.type] ?? KIND_META.EXPENSE);
               const baseTotal = isIncome ? (totalIn > 0 ? totalIn : t.amount) : (totalOut > 0 ? totalOut : t.amount);
               const sharePct = baseTotal > 0 ? Math.round((t.amount / baseTotal) * 100) : 0;
@@ -738,7 +738,7 @@ export function CommitteeStatement({
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 9, minWidth: 0 }}>
                     <div style={{ flex: 1, minWidth: 0, height: 6, borderRadius: 999, background: C.rowLine, overflow: "hidden" }}>
-                      <div style={{ height: "100%", borderRadius: 999, width: `${Math.max(6, Math.round((t.amount / rowMax) * 100))}%`, background: isIncome ? "linear-gradient(90deg,#5cb8b2,#2f7d78)" : "linear-gradient(90deg,#d8735f,#c0574a)" }} />
+                      <div style={{ height: "100%", borderRadius: 999, width: `${Math.max(6, Math.round((t.amount / rowMax) * 100))}%`, background: isIncome ? "linear-gradient(90deg,var(--brand-2),var(--brand))" : "linear-gradient(90deg,var(--bad),var(--bad))" }} />
                     </div>
                     <span style={{ fontSize: 11.5, fontWeight: 700, color: isIncome ? C.tealInk : C.share, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap", flexShrink: 0 }}>{sharePct}%</span>
                   </div>
@@ -779,7 +779,7 @@ export function CommitteeStatement({
                   value={receivableQuery}
                   onChange={(e) => setReceivableQuery(e.target.value)}
                   placeholder="Search member, source, or note..."
-                  style={{ flex: 1, minWidth: 0, border: "none", outline: "none", background: "transparent", fontSize: 13.5, fontWeight: 500, color: "#22302f", fontFamily: "inherit" }}
+                  style={{ flex: 1, minWidth: 0, border: "none", outline: "none", background: "transparent", fontSize: 13.5, fontWeight: 500, color: "var(--ink)", fontFamily: "inherit" }}
                 />
               </div>
             </div>
@@ -851,7 +851,7 @@ export function CommitteeStatement({
               return (
                 <div key={e.id} className="cmt-row"
                   style={{ display: "grid", gridTemplateColumns: "42px minmax(0,1.2fr) 140px minmax(110px,auto) auto", alignItems: "center", gap: 16, padding: "15px 20px", borderBottom: `1px solid ${C.rowLine}` }}>
-                  <div style={{ width: 42, height: 42, borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, background: isSettled ? "#e8f5f3" : "#eff6ff", color: isSettled ? C.tealInk : "#2563eb" }}>
+                  <div style={{ width: 42, height: 42, borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, background: isSettled ? "var(--brand-wash)" : "#eff6ff", color: isSettled ? C.tealInk : "#2563eb" }}>
                     <Icon d="M17 7 7 17M15 17H7V9" />
                   </div>
                   <div style={{ minWidth: 0 }}>
@@ -861,7 +861,7 @@ export function CommitteeStatement({
                       </span>
                       <span style={{
                         flexShrink: 0, padding: "3px 10px", borderRadius: 999, fontSize: 10.5, fontWeight: 700, letterSpacing: "0.3px", whiteSpace: "nowrap",
-                        background: isSettled ? "#e8f5f3" : isPart ? "#eff6ff" : "#fef3c7",
+                        background: isSettled ? "var(--brand-wash)" : isPart ? "#eff6ff" : "#fef3c7",
                         color: isSettled ? C.tealInk : isPart ? "#1d4ed8" : "#b45309",
                       }}>
                         {isSettled ? "Settled" : isPart ? "Partially Paid" : "Pending"}
@@ -883,7 +883,7 @@ export function CommitteeStatement({
                     <div style={{ height: 6, borderRadius: 999, background: C.rowLine, overflow: "hidden" }}>
                       <div style={{
                         height: "100%", borderRadius: 999, width: `${Math.max(4, pct)}%`,
-                        background: isSettled ? "linear-gradient(90deg,#5cb8b2,#2f7d78)" : "linear-gradient(90deg,#60a5fa,#2563eb)"
+                        background: isSettled ? "linear-gradient(90deg,var(--brand-2),var(--brand))" : "linear-gradient(90deg,#60a5fa,#2563eb)"
                       }} />
                     </div>
                   </div>
@@ -931,7 +931,7 @@ export function CommitteeStatement({
                         style={{
                           padding: "7px 12px",
                           borderRadius: 999,
-                          background: "#e8f5f3",
+                          background: "var(--brand-wash)",
                           color: C.tealInk,
                           fontSize: 12,
                           fontWeight: 700,
@@ -1180,7 +1180,7 @@ function MobileStatement({
   return (
     <div style={{ fontFamily: "Manrope, var(--font-directory), system-ui, sans-serif", letterSpacing: "-0.01em", margin: "0 -16px" }}>
       {/* ---- gradient hero ---- */}
-      <div style={{ position: "relative", overflow: "hidden", background: "linear-gradient(115deg,#1f5c58 0%,#3f8f8a 68%,#4fa39c 100%)", color: "#fff", borderRadius: "0 0 26px 26px", padding: "14px 20px 20px" }}>
+      <div style={{ position: "relative", overflow: "hidden", background: "linear-gradient(115deg,var(--brand-dk) 0%,var(--brand) 68%,var(--brand-2) 100%)", color: "#fff", borderRadius: "0 0 26px 26px", padding: "14px 20px 20px" }}>
         <svg viewBox="0 0 390 250" preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.16 }} aria-hidden>
           <circle cx="344" cy="24" r="74" fill="none" stroke="#fff" strokeWidth="1.2" />
           <circle cx="344" cy="24" r="116" fill="none" stroke="#fff" strokeWidth="1.2" />
@@ -1235,7 +1235,7 @@ function MobileStatement({
       </div>
 
       {/* Segmented Tab Switcher */}
-      <div style={{ display: "flex", gap: 6, margin: "14px 18px 0", background: "#e2ecea", padding: 4, borderRadius: 12 }}>
+      <div style={{ display: "flex", gap: 6, margin: "14px 18px 0", background: "var(--rule)", padding: 4, borderRadius: 12 }}>
         <button
           type="button"
           onClick={() => setStatementTab("movements")}
@@ -1282,7 +1282,7 @@ function MobileStatement({
           <div style={{ display: "flex", alignItems: "center", gap: 9, margin: "12px 18px 0", background: "#fff", border: `1px solid ${C.line}`, borderRadius: 999, padding: "11px 16px" }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={C.label} strokeWidth="2" aria-hidden><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search movements..."
-              style={{ flex: 1, minWidth: 0, border: "none", outline: "none", background: "transparent", fontSize: 16, fontWeight: 500, color: "#22302f", fontFamily: "inherit" }} />
+              style={{ flex: 1, minWidth: 0, border: "none", outline: "none", background: "transparent", fontSize: 16, fontWeight: 500, color: "var(--ink)", fontFamily: "inherit" }} />
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "12px 18px 8px", overflowX: "auto" }}>
@@ -1303,7 +1303,7 @@ function MobileStatement({
               {rows.map((t) => {
                 const isIncome = t.direction === "IN";
                 const m = isIncome
-                  ? { color: C.tealInk, tint: "#e8f5f3", d: "M17 7 7 17M15 17H7V9" }
+                  ? { color: C.tealInk, tint: "var(--brand-wash)", d: "M17 7 7 17M15 17H7V9" }
                   : (KIND_META[t.type] ?? KIND_META.EXPENSE);
                 const baseTotal = isIncome ? (totalIn > 0 ? totalIn : t.amount) : (totalOut > 0 ? totalOut : t.amount);
                 const sharePct = baseTotal > 0 ? Math.round((t.amount / baseTotal) * 100) : 0;
@@ -1333,7 +1333,7 @@ function MobileStatement({
                     <div style={{ display: "grid", gridTemplateColumns: "1fr auto auto", alignItems: "center", gap: 12, marginTop: 13, paddingTop: 12, borderTop: `1px solid ${C.rowLine}` }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 9, minWidth: 0 }}>
                         <div style={{ flex: 1, minWidth: 0, height: 6, borderRadius: 999, background: C.rowLine, overflow: "hidden" }}>
-                          <div style={{ height: "100%", borderRadius: 999, width: `${Math.max(6, Math.round((t.amount / rowMax) * 100))}%`, background: isIncome ? "linear-gradient(90deg,#5cb8b2,#2f7d78)" : "linear-gradient(90deg,#d8735f,#c0574a)" }} />
+                          <div style={{ height: "100%", borderRadius: 999, width: `${Math.max(6, Math.round((t.amount / rowMax) * 100))}%`, background: isIncome ? "linear-gradient(90deg,var(--brand-2),var(--brand))" : "linear-gradient(90deg,var(--bad),var(--bad))" }} />
                         </div>
                         <span style={{ fontSize: 11, fontWeight: 700, color: isIncome ? C.tealInk : C.share, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{sharePct}%</span>
                       </div>
@@ -1376,7 +1376,7 @@ function MobileStatement({
           <div style={{ display: "flex", alignItems: "center", gap: 9, margin: "12px 18px 0", background: "#fff", border: `1px solid ${C.line}`, borderRadius: 999, padding: "11px 16px" }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={C.label} strokeWidth="2" aria-hidden><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
             <input value={receivableQuery} onChange={(e) => setReceivableQuery(e.target.value)} placeholder="Search member, source..."
-              style={{ flex: 1, minWidth: 0, border: "none", outline: "none", background: "transparent", fontSize: 16, fontWeight: 500, color: "#22302f", fontFamily: "inherit" }} />
+              style={{ flex: 1, minWidth: 0, border: "none", outline: "none", background: "transparent", fontSize: 16, fontWeight: 500, color: "var(--ink)", fontFamily: "inherit" }} />
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "12px 18px 8px", overflowX: "auto" }}>
@@ -1408,7 +1408,7 @@ function MobileStatement({
                 return (
                   <div key={e.id} className="acc-in" style={{ background: "#fff", border: `1px solid ${C.line}`, borderRadius: 20, padding: "15px 16px" }}>
                     <div style={{ display: "grid", gridTemplateColumns: "40px minmax(0,1fr) auto", alignItems: "center", gap: 12 }}>
-                      <div style={{ width: 40, height: 40, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, background: isSettled ? "#e8f5f3" : "#eff6ff", color: isSettled ? C.tealInk : "#2563eb" }}>
+                      <div style={{ width: 40, height: 40, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, background: isSettled ? "var(--brand-wash)" : "#eff6ff", color: isSettled ? C.tealInk : "#2563eb" }}>
                         <Icon d="M17 7 7 17M15 17H7V9" size={16} />
                       </div>
                       <div style={{ minWidth: 0 }}>
@@ -1416,7 +1416,7 @@ function MobileStatement({
                         <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 2, minWidth: 0 }}>
                           <span style={{
                             flexShrink: 0, padding: "2px 8px", borderRadius: 999, fontSize: 10, fontWeight: 700, letterSpacing: "0.3px", whiteSpace: "nowrap",
-                            background: isSettled ? "#e8f5f3" : isPart ? "#eff6ff" : "#fef3c7",
+                            background: isSettled ? "var(--brand-wash)" : isPart ? "#eff6ff" : "#fef3c7",
                             color: isSettled ? C.tealInk : isPart ? "#1d4ed8" : "#b45309",
                           }}>
                             {isSettled ? "Settled" : isPart ? "Part" : "Pending"}
@@ -1445,7 +1445,7 @@ function MobileStatement({
                       <div style={{ height: 6, borderRadius: 999, background: C.rowLine, overflow: "hidden" }}>
                         <div style={{
                           height: "100%", borderRadius: 999, width: `${Math.max(4, pct)}%`,
-                          background: isSettled ? "linear-gradient(90deg,#5cb8b2,#2f7d78)" : "linear-gradient(90deg,#60a5fa,#2563eb)"
+                          background: isSettled ? "linear-gradient(90deg,var(--brand-2),var(--brand))" : "linear-gradient(90deg,#60a5fa,#2563eb)"
                         }} />
                       </div>
                     </div>

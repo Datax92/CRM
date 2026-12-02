@@ -21,13 +21,13 @@ export const metadata: Metadata = {
 
 const UPDATED = "23 September 2026";
 
-const h2: React.CSSProperties = { fontSize: 18, fontWeight: 700, color: "#2f7d78", margin: "28px 0 8px" };
+const h2: React.CSSProperties = { fontSize: 18, fontWeight: 700, color: "var(--brand)", margin: "28px 0 8px" };
 const p: React.CSSProperties = { margin: "0 0 12px" };
 const li: React.CSSProperties = { margin: "0 0 6px" };
 
 export default function PrivacyPolicyPage() {
   return (
-    <main style={{ minHeight: "100dvh", background: "#e9f1f0", padding: "32px 16px", fontFamily: "system-ui, -apple-system, Segoe UI, sans-serif" }}>
+    <main style={{ minHeight: "100dvh", background: "var(--paper)", padding: "32px 16px", fontFamily: "system-ui, -apple-system, Segoe UI, sans-serif" }}>
       <article
         style={{
           maxWidth: 760,
@@ -35,13 +35,13 @@ export default function PrivacyPolicyPage() {
           background: "#fff",
           borderRadius: 18,
           padding: "32px clamp(18px, 5vw, 44px)",
-          color: "#2b3a39",
+          color: "var(--ink)",
           fontSize: 15,
           lineHeight: 1.65,
         }}
       >
-        <h1 style={{ fontSize: 28, fontWeight: 800, color: "#2b3a39", margin: 0 }}>Privacy Policy</h1>
-        <p style={{ ...p, color: "#7e918f", fontSize: 13 }}>Mahziyar Group · last updated {UPDATED}</p>
+        <h1 style={{ fontSize: 28, fontWeight: 800, color: "var(--ink)", margin: 0 }}>Privacy Policy</h1>
+        <p style={{ ...p, color: "var(--ink-3)", fontSize: 13 }}>Mahziyar Group · last updated {UPDATED}</p>
 
         <p style={p}>
           This policy explains how Mahziyar Group (&ldquo;we&rdquo;) handles the information you share with us when you

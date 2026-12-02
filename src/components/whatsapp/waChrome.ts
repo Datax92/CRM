@@ -8,12 +8,12 @@ import { E } from '@/components/employees/directoryChrome';
 
 export const W = {
   ...E,
-  chatGround: '#eef5f4',
+  chatGround: 'var(--paper-2)',
   bubbleIn: '#ffffff',
-  bubbleOut: '#d9efeb',
-  selected: '#c6e0dc',
-  unopened: '#e2f0ee',
-  badge: '#2f7d78',
+  bubbleOut: 'var(--brand-wash)',
+  selected: 'var(--rule-2)',
+  unopened: 'var(--brand-wash)',
+  badge: 'var(--brand)',
 } as const;
 
 const KARACHI = 'Asia/Karachi';
@@ -53,7 +53,7 @@ export function dayChip(ms: number): string {
 
 export const isTodayMs = (ms: number | null) => Boolean(ms) && dayDiff(ms as number) === 0;
 
-const AVATAR = ['#2f7d78', '#3f7ea3', '#a5762a', '#b4524a', '#6b5ca5', '#4f8a4a', '#8a4f7d', '#2f6d8a'];
+const AVATAR = ['var(--brand)', 'var(--brand-2)', 'var(--warn)', 'var(--bad)', '#6b5ca5', '#4f8a4a', '#8a4f7d', '#2f6d8a'];
 export function avatarColor(seed: string): string {
   let h = 0;
   for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0;

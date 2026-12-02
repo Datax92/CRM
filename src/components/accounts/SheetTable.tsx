@@ -33,9 +33,9 @@ export interface SheetColumn<T> {
 }
 
 const TONES = {
-  income: { head: "#e3f1ee", cell: "#f7fbfa", ink: "#2f7d78" },
-  expense: { head: "#fbf1de", cell: "#fffcf6", ink: "#8a6321" },
-  net: { head: "#d6ebe7", cell: "#eef7f5", ink: "#1f5c58" },
+  income: { head: "var(--brand-wash)", cell: "var(--brand-wash)", ink: "var(--brand)" },
+  expense: { head: "#fbf1de", cell: "#fffcf6", ink: "var(--accent-ink)" },
+  net: { head: "var(--brand-edge)", cell: "var(--brand-wash)", ink: "var(--brand-dk)" },
 } as const;
 
 export function SheetTable<T>({
@@ -115,7 +115,7 @@ export function SheetTable<T>({
                       letterSpacing: "0.8px",
                       textTransform: "uppercase",
                       color: tone?.ink ?? X.muted,
-                      background: tone?.head ?? "#f0f6f5",
+                      background: tone?.head ?? "var(--paper-2)",
                       borderBottom: `1px solid ${X.line}`,
                       whiteSpace: "nowrap",
                     }}
@@ -182,7 +182,7 @@ export function SheetTable<T>({
                         fontWeight: 800,
                         fontSize: 13.5,
                         color: tone?.ink ?? X.ink,
-                        background: tone?.head ?? "#f0f6f5",
+                        background: tone?.head ?? "var(--paper-2)",
                         borderTop: `2px solid ${X.track}`,
                         borderBottom: "none",
                       }}
@@ -197,7 +197,7 @@ export function SheetTable<T>({
         </table>
       </div>
       {/* Row hover, scoped to this component's class. */}
-      <style>{`.sheet-row:hover td { background: #f3faf9 !important; }`}</style>
+      <style>{`.sheet-row:hover td { background: var(--brand-wash) !important; }`}</style>
     </section>
   );
 }
@@ -216,7 +216,7 @@ export function SheetAction({
   onClick: () => void;
   disabled?: boolean;
 }) {
-  const color = tone === "good" ? "#2f7d78" : tone === "bad" ? "#a8483c" : "#5b6d6b";
+  const color = tone === "good" ? "var(--brand)" : tone === "bad" ? "var(--bad)" : "var(--ink-2)";
   return (
     <button
       type="button"
@@ -251,6 +251,6 @@ export function SheetAction({
 
 /** A figure cell: blank for zero, as the owner's sheet leaves a share column empty. */
 export function Amount({ value, dashZero = true, format }: { value: number; dashZero?: boolean; format: (n: number) => string }) {
-  if (dashZero && (!value || Math.abs(value) < 0.005)) return <span style={{ color: "#c3d5d3" }}>–</span>;
-  return <span style={{ color: value < 0 ? "#a8483c" : undefined }}>{format(value)}</span>;
+  if (dashZero && (!value || Math.abs(value) < 0.005)) return <span style={{ color: "var(--rule-2)" }}>–</span>;
+  return <span style={{ color: value < 0 ? "var(--bad)" : undefined }}>{format(value)}</span>;
 }

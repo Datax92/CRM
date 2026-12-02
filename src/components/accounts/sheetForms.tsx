@@ -72,7 +72,7 @@ export function FooterButtons({
           style={{
             borderRadius: 10,
             border: "none",
-            background: danger ? "#a8483c" : X.deep,
+            background: danger ? "var(--bad)" : X.deep,
             color: "#fff",
             padding: "10px 20px",
             fontSize: 13.5,
@@ -92,7 +92,7 @@ export function FooterButtons({
 export function FormError({ text }: { text: string | null }) {
   if (!text) return null;
   return (
-    <p role="alert" style={{ borderRadius: 10, border: "1px solid #f0c4bd", background: "#fdeeec", padding: "10px 12px", fontSize: 12.5, fontWeight: 600, color: "#a33a29", lineHeight: 1.5 }}>
+    <p role="alert" style={{ borderRadius: 10, border: "1px solid var(--bad-edge)", background: "var(--bad-wash)", padding: "10px 12px", fontSize: 12.5, fontWeight: 600, color: "var(--bad)", lineHeight: 1.5 }}>
       {text}
     </p>
   );
@@ -104,12 +104,12 @@ export function Notice({ ok, children }: { ok: boolean; children: ReactNode }) {
       role="status"
       style={{
         borderRadius: 12,
-        background: ok ? "#e8f5f3" : "#fdeeec",
-        border: `1px solid ${ok ? "#bfe0dc" : "#f0c4bd"}`,
+        background: ok ? "var(--brand-wash)" : "var(--bad-wash)",
+        border: `1px solid ${ok ? "var(--brand-edge)" : "var(--bad-edge)"}`,
         padding: "11px 14px",
         fontSize: 12.5,
         fontWeight: 600,
-        color: ok ? X.deep : "#a33a29",
+        color: ok ? X.deep : "var(--bad)",
         lineHeight: 1.5,
       }}
     >

@@ -49,7 +49,7 @@ function Row({
         style={{
           fontSize: strong ? 14 : 13,
           fontWeight: strong ? 800 : 600,
-          color: negative ? "#a33a29" : F.ink,
+          color: negative ? "var(--bad)" : F.ink,
           fontVariantNumeric: "tabular-nums",
         }}
       >

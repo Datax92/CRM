@@ -269,13 +269,13 @@ export function MarketingIncomeView() {
   const statCards = useMemo<StatCard[]>(() => {
     const pct = (n: number) => (summary.received ? Math.round((n / summary.received) * 100) : 0);
     return [
-      { label: "Received", value: formatMoney(summary.received), note: `${summary.count} sale${summary.count === 1 ? "" : "s"}`, pill: `${summary.count}`, pct: 100, color: "#141f1e", accent: "#3f8f8a", icon: ICON.receipt },
-      { label: "Commission Cost", value: formatMoney(summary.cost), note: "staff, team and company cuts", pill: `${pct(summary.cost)}%`, tone: "warn", pct: pct(summary.cost), color: "#a5762a", accent: "#c99a2e", icon: ICON.user },
-      { label: "Company Keeps", value: formatMoney(summary.net), note: "what is left after the cuts", pill: `${pct(summary.net)}%`, tone: "good", pct: pct(summary.net), color: "#2f7d78", accent: "#2f7d78", icon: ICON.check },
+      { label: "Received", value: formatMoney(summary.received), note: `${summary.count} sale${summary.count === 1 ? "" : "s"}`, pill: `${summary.count}`, pct: 100, color: "var(--ink)", accent: "var(--brand)", icon: ICON.receipt },
+      { label: "Commission Cost", value: formatMoney(summary.cost), note: "staff, team and company cuts", pill: `${pct(summary.cost)}%`, tone: "warn", pct: pct(summary.cost), color: "var(--warn)", accent: "var(--accent)", icon: ICON.user },
+      { label: "Company Keeps", value: formatMoney(summary.net), note: "what is left after the cuts", pill: `${pct(summary.net)}%`, tone: "good", pct: pct(summary.net), color: "var(--brand)", accent: "var(--brand)", icon: ICON.check },
       // **The figure that decides whether the money can be spent.** Income not
       // yet received into an account is not in any balance, so nothing can be
       // paid from it.
-      { label: "Left To Spend", value: formatMoney(accountBalance), note: spentFromAccount > 0 ? `${formatMoney(spentFromAccount)} already paid out` : "nothing paid out of it yet", pill: "In hand", tone: accountBalance > 0 ? "good" : "warn", pct: summary.net ? Math.max(0, Math.round((accountBalance / summary.net) * 100)) : 0, color: accountBalance < 0 ? "#a8483c" : "#2f7d78", accent: "#4fa39c", icon: ICON.wallet },
+      { label: "Left To Spend", value: formatMoney(accountBalance), note: spentFromAccount > 0 ? `${formatMoney(spentFromAccount)} already paid out` : "nothing paid out of it yet", pill: "In hand", tone: accountBalance > 0 ? "good" : "warn", pct: summary.net ? Math.max(0, Math.round((accountBalance / summary.net) * 100)) : 0, color: accountBalance < 0 ? "var(--bad)" : "var(--brand)", accent: "var(--brand-2)", icon: ICON.wallet },
     ];
   }, [summary, accountBalance, spentFromAccount]);
 
@@ -452,7 +452,7 @@ export function MarketingIncomeView() {
       </ExpenseHero>
 
       {banner && (
-        <p role="status" style={{ borderRadius: 12, background: banner.ok ? "#e8f5f3" : "#fdeeec", border: `1px solid ${banner.ok ? "#bfe0dc" : "#f0c4bd"}`, padding: "11px 14px", fontSize: 12.5, fontWeight: 600, color: banner.ok ? X.deep : "#a33a29" }}>
+        <p role="status" style={{ borderRadius: 12, background: banner.ok ? "var(--brand-wash)" : "var(--bad-wash)", border: `1px solid ${banner.ok ? "var(--brand-edge)" : "var(--bad-edge)"}`, padding: "11px 14px", fontSize: 12.5, fontWeight: 600, color: banner.ok ? X.deep : "var(--bad)" }}>
           {banner.text}
         </p>
       )}
@@ -554,7 +554,7 @@ export function MarketingIncomeView() {
                       </span>
                     </div>
                   ))}
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "12px 16px", borderTop: `1px solid ${X.rowLine}`, background: "#f6faf9" }}>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "12px 16px", borderTop: `1px solid ${X.rowLine}`, background: "var(--paper)" }}>
                     <div style={{ minWidth: 0 }}>
                       <div style={{ fontSize: 13, fontWeight: 800, color: X.deep }}>The company</div>
                       <div style={{ fontSize: 11, fontWeight: 500, color: X.faint, marginTop: 2 }}>
@@ -606,7 +606,7 @@ export function MarketingIncomeView() {
               <button type="button" onClick={() => setDeleting(null)}
                 style={{ borderRadius: 10, border: `1px solid ${X.line}`, background: "#fff", color: X.muted, padding: "10px 16px", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>Keep it</button>
               <button type="button" disabled={busyId === deleting.income.id || deleting.shortBy > 0} onClick={() => void confirmDelete()}
-                style={{ borderRadius: 10, border: "none", background: "#a8483c", color: "#fff", padding: "10px 20px", fontSize: 13.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: busyId === deleting.income.id || deleting.shortBy > 0 ? 0.5 : 1 }}>
+                style={{ borderRadius: 10, border: "none", background: "var(--bad)", color: "#fff", padding: "10px 20px", fontSize: 13.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: busyId === deleting.income.id || deleting.shortBy > 0 ? 0.5 : 1 }}>
                 {busyId === deleting.income.id ? "Deleting…" : "Delete"}
               </button>
             </div>
@@ -615,13 +615,13 @@ export function MarketingIncomeView() {
             <strong style={{ color: X.ink }}>{deleting.income.customerName}</strong> · {formatMoney(deleting.income.amountReceived)} · {deleting.income.dayKey}
           </p>
           {deleting.shortBy > 0 ? (
-            <p style={{ marginTop: 10, borderRadius: 10, background: "#fdeeec", border: "1px solid #f0c4bd", padding: "11px 13px", fontSize: 12.5, fontWeight: 600, color: "#a33a29", lineHeight: 1.6 }}>
+            <p style={{ marginTop: 10, borderRadius: 10, background: "var(--bad-wash)", border: "1px solid var(--bad-edge)", padding: "11px 13px", fontSize: 12.5, fontWeight: 600, color: "var(--bad)", lineHeight: 1.6 }}>
               This cannot be deleted. It put {formatMoney(deleting.income.netIncome)} into Mahziyar Marketing and the account
               now holds {formatMoney(deleting.balance)} — {formatMoney(deleting.shortBy)} of it has been spent on something
               else. Remove those payments first, or edit the sale rather than deleting it.
             </p>
           ) : (
-            <p style={{ marginTop: 10, borderRadius: 10, background: "#fdf5e6", border: "1px solid #ecdcae", padding: "11px 13px", fontSize: 12.5, fontWeight: 600, color: "#8a6321", lineHeight: 1.6 }}>
+            <p style={{ marginTop: 10, borderRadius: 10, background: "var(--warn-wash)", border: "1px solid var(--accent-edge)", padding: "11px 13px", fontSize: 12.5, fontWeight: 600, color: "var(--accent-ink)", lineHeight: 1.6 }}>
               {formatMoney(deleting.income.netIncome)} comes back out of Mahziyar Marketing, leaving{" "}
               {formatMoney(deleting.balance - deleting.income.netIncome)}. This cannot be undone.
             </p>
@@ -884,7 +884,7 @@ function IncomeForm({ income, getIdToken, onClose, onSaved }: {
                 </L>
                 <button type="button" aria-label="Remove this cut"
                   onClick={() => setCuts((rows) => (rows.length === 1 ? [{ uid: "", role: "STAFF", percent: "" }] : rows.filter((_, i) => i !== index)))}
-                  style={{ height: 40, borderRadius: 10, border: `1px solid ${X.line}`, background: "#fff", color: "#a8483c", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gridColumn: isMobile ? "1 / -1" : undefined }}>
+                  style={{ height: 40, borderRadius: 10, border: `1px solid ${X.line}`, background: "#fff", color: "var(--bad)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gridColumn: isMobile ? "1 / -1" : undefined }}>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={ICON.trash} /></svg>
                 </button>
               </div>
@@ -899,14 +899,14 @@ function IncomeForm({ income, getIdToken, onClose, onSaved }: {
         </div>
 
         {/* The company's line, marked as the remainder rather than as a cut. */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "12px 16px", borderTop: `1px solid ${X.rowLine}`, background: "#f6faf9" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "12px 16px", borderTop: `1px solid ${X.rowLine}`, background: "var(--paper)" }}>
           <div style={{ minWidth: 0 }}>
             <div style={{ fontSize: 13, fontWeight: 800, color: X.deep }}>The company keeps the rest</div>
             <div style={{ fontSize: 11, fontWeight: 500, color: X.faint, marginTop: 2 }}>
               {split.companyPercent}% of {formatMoney(received)} — banked into Mahziyar Marketing
             </div>
           </div>
-          <span style={{ fontSize: 16, fontWeight: 800, color: split.companyKeeps < 0 ? "#a8483c" : X.deep, fontVariantNumeric: "tabular-nums" }}>
+          <span style={{ fontSize: 16, fontWeight: 800, color: split.companyKeeps < 0 ? "var(--bad)" : X.deep, fontVariantNumeric: "tabular-nums" }}>
             {formatMoney(split.companyKeeps)}
           </span>
         </div>
@@ -934,11 +934,11 @@ function IncomeForm({ income, getIdToken, onClose, onSaved }: {
       </div>
 
       {received > 0 && split.errors.length > 0 && (
-        <p role="alert" style={{ borderRadius: 10, border: "1px solid #f0c4bd", background: "#fdeeec", padding: "10px 12px", fontSize: 12.5, fontWeight: 600, color: "#a33a29" }}>
+        <p role="alert" style={{ borderRadius: 10, border: "1px solid var(--bad-edge)", background: "var(--bad-wash)", padding: "10px 12px", fontSize: 12.5, fontWeight: 600, color: "var(--bad)" }}>
           {split.errors[0]}
         </p>
       )}
-      {error && <p role="alert" style={{ color: "#a33a29", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
+      {error && <p role="alert" style={{ color: "var(--bad)", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
     </OverlayPanel>
   );
 }

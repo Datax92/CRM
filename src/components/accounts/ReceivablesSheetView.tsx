@@ -168,20 +168,20 @@ export function ReceivablesSheetView() {
     {
       label: payable ? "Owed By Us" : "Owed To Us", value: money(totals.amount),
       note: `${totals.count} entr${totals.count === 1 ? "y" : "ies"}`, pill: `${totals.count}`,
-      pct: 100, color: "#141f1e", accent: "#3f8f8a", icon: payable ? OUT_ICON : IN_ICON,
+      pct: 100, color: "var(--ink)", accent: "var(--brand)", icon: payable ? OUT_ICON : IN_ICON,
     },
     {
       label: settledWord, value: money(totals.settled), note: payable ? "paid back so far" : "come back so far",
       pill: totals.amount ? `${Math.round((totals.settled / totals.amount) * 100)}%` : null, tone: "good",
       pct: totals.amount ? Math.round((totals.settled / totals.amount) * 100) : 0,
-      color: "#2f7d78", accent: "#4fa39c", icon: ICON.check,
+      color: "var(--brand)", accent: "var(--brand-2)", icon: ICON.check,
     },
     {
       label: "Still Pending", value: money(totals.pending),
       note: overdue.length ? `${overdue.length} past the return date` : "amount pending",
       pill: overdue.length ? "Overdue" : "Pending", tone: overdue.length ? "bad" : "warn",
       pct: totals.amount ? Math.round((totals.pending / totals.amount) * 100) : 0,
-      color: overdue.length ? "#a8483c" : "#a5762a", accent: "#c99a2e", icon: ICON.clock,
+      color: overdue.length ? "var(--bad)" : "var(--warn)", accent: "var(--accent)", icon: ICON.clock,
     },
   ];
 
@@ -207,7 +207,7 @@ export function ReceivablesSheetView() {
           { key: "date", header: "Date", render: (e) => e.dayKey },
           { key: "name", header: "Name", render: (e) => <span style={{ fontWeight: 700 }}>{e.name}</span> },
           { key: "amount", header: "Pending amount", align: "right", render: (e) => money(e.amount), total: money(blockTotals.amount) },
-          { key: "return", header: "Return date", render: (e) => e.returnDayKey ? <span style={{ color: entryState(e, today) === "OVERDUE" ? "#a8483c" : undefined }}>{e.returnDayKey}</span> : <span style={{ color: "#c3d5d3" }}>–</span> },
+          { key: "return", header: "Return date", render: (e) => e.returnDayKey ? <span style={{ color: entryState(e, today) === "OVERDUE" ? "var(--bad)" : undefined }}>{e.returnDayKey}</span> : <span style={{ color: "var(--rule-2)" }}>–</span> },
           { key: "purpose", header: "Borrow purpose", render: (e) => <span style={{ fontWeight: 500, color: X.body }}>{e.purpose ?? "—"}</span> },
           { key: "settled", header: "Amount given", align: "right", tone: "income", render: (e) => <Amount value={e.settled} format={money} />, total: money(blockTotals.settled) },
           { key: "pending", header: "Amount pending", align: "right", tone: "net", render: (e) => <Amount value={pendingOf(e)} format={money} />, total: money(blockTotals.pending) },
@@ -311,12 +311,12 @@ export function ReceivablesSheetView() {
       {error && <Notice ok={false}>{error}</Notice>}
 
       {legacyWaiting > 0 && side === "RECEIVABLE" && (
-        <section style={{ display: "flex", alignItems: isMobile ? "stretch" : "center", flexDirection: isMobile ? "column" : "row", justifyContent: "space-between", gap: 10, background: "#fdf5e6", border: "1px solid #ecdcae", borderRadius: 14, padding: "12px 16px" }}>
-          <span style={{ fontSize: 13, fontWeight: 600, color: "#8a6321", lineHeight: 1.5 }}>
+        <section style={{ display: "flex", alignItems: isMobile ? "stretch" : "center", flexDirection: isMobile ? "column" : "row", justifyContent: "space-between", gap: 10, background: "var(--warn-wash)", border: "1px solid var(--accent-edge)", borderRadius: 14, padding: "12px 16px" }}>
+          <span style={{ fontSize: 13, fontWeight: 600, color: "var(--accent-ink)", lineHeight: 1.5 }}>
             {legacyWaiting} receivable{legacyWaiting === 1 ? " was" : "s were"} recorded on the old Receivable screen. Bring them into this sheet as pending — the originals are kept.
           </span>
           <button type="button" onClick={() => void importNow()} disabled={busy}
-            style={{ borderRadius: 999, border: "none", background: "#a5762a", color: "#fff", padding: "10px 18px", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", whiteSpace: "nowrap" }}>
+            style={{ borderRadius: 999, border: "none", background: "var(--warn)", color: "#fff", padding: "10px 18px", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", whiteSpace: "nowrap" }}>
             {busy ? "Bringing in…" : `Bring in ${legacyWaiting}`}
           </button>
         </section>
@@ -368,7 +368,7 @@ export function ReceivablesSheetView() {
             rows={block.rows}
             rowKey={(entry) => entry.id}
             onRowClick={(entry) => setForm({ entry })}
-            rowStyle={(entry) => (entryState(entry, today) === "SETTLED" ? { background: "#f7fbfa", opacity: 0.75 } : undefined)}
+            rowStyle={(entry) => (entryState(entry, today) === "SETTLED" ? { background: "var(--brand-wash)", opacity: 0.75 } : undefined)}
             empty="Nothing in this group."
           />
         ))
@@ -523,7 +523,7 @@ function EntryForm({ side, entry, groups, defaultGroup, getIdToken, onClose, onS
       onClose={onClose}
       footer={
         <FooterButtons onCancel={onClose} onSubmit={() => void submit()} busy={busy} submitLabel={entry ? "Save" : "Add"}
-          left={<span style={{ fontSize: 12.5, fontWeight: 700, color: pending > 0 ? "#a5762a" : X.deep }}>Pending {formatMoney(pending)}</span>} />
+          left={<span style={{ fontSize: 12.5, fontWeight: 700, color: pending > 0 ? "var(--warn)" : X.deep }}>Pending {formatMoney(pending)}</span>} />
       }
     >
       <OverlayCard title={payable ? "Payable" : "Receivable"}>
@@ -673,7 +673,7 @@ function GroupsForm({ side, groups, getIdToken, onClose, onSaved }: {
             <input value={row.name} aria-label={`Group ${index + 1}`} onChange={(e) => { const v = e.target.value; setRows((list) => list.map((r, i) => (i === index ? { ...r, name: v } : r))); }} style={{ ...field, flex: 1 }} />
             {rows.length > 1 && (
               <button type="button" aria-label="Remove group" onClick={() => setRows((list) => list.filter((_, i) => i !== index))}
-                style={{ width: 38, height: 38, flexShrink: 0, borderRadius: 10, border: `1px solid ${X.line}`, background: "#fff", color: "#a8483c", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                style={{ width: 38, height: 38, flexShrink: 0, borderRadius: 10, border: `1px solid ${X.line}`, background: "#fff", color: "var(--bad)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <Glyph d={ICON.cross} size={14} />
               </button>
             )}

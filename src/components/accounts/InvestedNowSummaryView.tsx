@@ -26,29 +26,29 @@ import { EmptyState, Skeleton } from "./accountsChrome";
 
 /* ---- tokens matching CommitteeStatement.tsx with high-contrast text ---- */
 const C = {
-  page: "#eef4f3",
-  ink: "#141f1e",
-  body: "#2d3d3b",
-  muted: "#495b59",
-  label: "#556e6b",
-  faint: "#5e7572",
-  hair: "#c3d5d3",
-  line: "#d8e5e3",
-  rowLine: "#edf4f3",
-  field: "#f4f8f7",
-  tint: "#f2f8f7",
-  teal: "#3f8f8a",
-  tealInk: "#2f7d78",
-  deep: "#1f5c58",
-  tealSoft: "#e4f0ef",
-  spend: "#c0574a",
-  spendInk: "#b4524a",
-  spendTint: "#fdeeec",
+  page: "var(--paper-2)",
+  ink: "var(--ink)",
+  body: "var(--ink-2)",
+  muted: "var(--ink-2)",
+  label: "var(--ink-3)",
+  faint: "var(--ink-3)",
+  hair: "var(--rule-2)",
+  line: "var(--rule)",
+  rowLine: "var(--paper-2)",
+  field: "var(--paper-2)",
+  tint: "var(--brand-wash)",
+  teal: "var(--brand)",
+  tealInk: "var(--brand)",
+  deep: "var(--brand-dk)",
+  tealSoft: "var(--rule)",
+  spend: "var(--bad)",
+  spendInk: "var(--bad)",
+  spendTint: "var(--bad-wash)",
   spendBar: "#fdf7f6",
   spendBorder: "#f5e6e3",
-  spendPill: "#f0dcd8",
+  spendPill: "var(--bad-edge)",
   spendPillInk: "#c08b83",
-  share: "#a9bcba",
+  share: "var(--ink-3)",
 } as const;
 
 const Icon = ({ d, size = 17, w = 2.1 }: { d: string; size?: number; w?: number }) => (
@@ -260,7 +260,7 @@ export function InvestedNowSummaryView({
         gap: 16,
         fontFamily: "var(--font-directory), system-ui, sans-serif",
         letterSpacing: "-0.01em",
-        color: "#22302f",
+        color: "var(--ink)",
         WebkitFontSmoothing: "antialiased",
         MozOsxFontSmoothing: "grayscale",
         textRendering: "optimizeLegibility",
@@ -295,7 +295,7 @@ export function InvestedNowSummaryView({
           position: "relative",
           overflow: "hidden",
           borderRadius: 20,
-          background: "linear-gradient(115deg,#1f5c58 0%,#3f8f8a 66%,#4fa39c 100%)",
+          background: "linear-gradient(115deg,var(--brand-dk) 0%,var(--brand) 66%,var(--brand-2) 100%)",
           color: "#fff",
           padding: isMobile ? "20px 18px" : "24px 28px",
           boxShadow: "0 4px 20px rgba(31, 92, 88, 0.16)",
@@ -406,7 +406,7 @@ export function InvestedNowSummaryView({
                 Funding Sources
               </span>
             </div>
-            <span style={{ padding: "3px 10px", borderRadius: 999, fontSize: 10.5, fontWeight: 700, background: "#e8f5f3", color: C.tealInk }}>
+            <span style={{ padding: "3px 10px", borderRadius: 999, fontSize: 10.5, fontWeight: 700, background: "var(--brand-wash)", color: C.tealInk }}>
               {accountsSummary.length} accounts
             </span>
           </div>
@@ -423,10 +423,10 @@ export function InvestedNowSummaryView({
 
         {/* Card 3 */}
         <div className="acc-in" style={{ position: "relative", overflow: "hidden", background: "#fff", border: `1px solid ${C.line}`, borderRadius: 18, padding: "18px 20px", boxShadow: "0 1px 3px rgba(0, 0, 0, 0.04)" }}>
-          <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 3, background: "#c99a2e" }} />
+          <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 3, background: "var(--accent)" }} />
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
-              <div style={{ width: 30, height: 30, borderRadius: 10, background: "#fdf5e6", color: "#a5762a", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+              <div style={{ width: 30, height: 30, borderRadius: 10, background: "var(--warn-wash)", color: "var(--warn)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                 <Icon d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" size={16} w={2} />
               </div>
               <span style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: "1.2px", textTransform: "uppercase", color: C.label }}>
@@ -434,7 +434,7 @@ export function InvestedNowSummaryView({
               </span>
             </div>
             {topAccount && (
-              <span style={{ padding: "3px 10px", borderRadius: 999, fontSize: 10.5, fontWeight: 700, background: "#fdf5e6", color: "#a5762a" }}>
+              <span style={{ padding: "3px 10px", borderRadius: 999, fontSize: 10.5, fontWeight: 700, background: "var(--warn-wash)", color: "var(--warn)" }}>
                 {topAccount.pct}% of total
               </span>
             )}
@@ -443,7 +443,7 @@ export function InvestedNowSummaryView({
             {topAccount ? topAccount.name : "None"}
           </div>
           <div style={{ height: 6, borderRadius: 999, background: C.page, marginTop: 14, overflow: "hidden" }}>
-            <div style={{ height: "100%", borderRadius: 999, width: `${topAccount?.pct ?? 0}%`, background: "#c99a2e" }} />
+            <div style={{ height: "100%", borderRadius: 999, width: `${topAccount?.pct ?? 0}%`, background: "var(--accent)" }} />
           </div>
           <div style={{ fontSize: 11.5, fontWeight: 600, color: C.faint, marginTop: 8 }}>
             {topAccount ? `${formatMoney(topAccount.total)} in ${topAccount.roundCount} active round${topAccount.roundCount === 1 ? "" : "s"}` : "No active funding accounts"}
@@ -497,7 +497,7 @@ export function InvestedNowSummaryView({
                   cursor: "pointer",
                   borderRadius: 18,
                   border: isSelected ? `2px solid ${C.teal}` : `1px solid ${C.line}`,
-                  background: isSelected ? "#f7fcfb" : "#fff",
+                  background: isSelected ? "var(--brand-wash)" : "#fff",
                   boxShadow: isSelected ? "0 4px 14px rgba(63, 143, 138, 0.12)" : "0 1px 3px rgba(0, 0, 0, 0.03)",
                   animationDelay: `${Math.min(index, 7) * 35}ms`,
                   transition: "border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease",
@@ -570,7 +570,7 @@ export function InvestedNowSummaryView({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by account name, amount, or date…"
-              style={{ flex: 1, minWidth: 0, border: "none", outline: "none", background: "transparent", fontSize: 13, fontWeight: 500, color: "#22302f", fontFamily: "inherit" }}
+              style={{ flex: 1, minWidth: 0, border: "none", outline: "none", background: "transparent", fontSize: 13, fontWeight: 500, color: "var(--ink)", fontFamily: "inherit" }}
             />
           </div>
         </div>
@@ -740,7 +740,7 @@ export function InvestedNowSummaryView({
                       <span style={{ fontSize: 11, fontWeight: 600, color: C.faint }}>
                         {leg.sharePct}% of round
                       </span>
-                      <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 8px", borderRadius: 999, background: "#e8f5f3", color: C.tealInk }}>
+                      <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 8px", borderRadius: 999, background: "var(--brand-wash)", color: C.tealInk }}>
                         Active with partner
                       </span>
                     </div>

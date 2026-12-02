@@ -237,21 +237,21 @@ export function CarSaleView() {
       {
         label: "Sold For", value: formatMoney(summary.sold),
         note: `${summary.count} car${summary.count === 1 ? "" : "s"} · ${formatMoney(summary.bought)} to buy`,
-        pill: `${summary.count}`, pct: 100, color: "#141f1e", accent: "#3f8f8a", icon: ICON.car,
+        pill: `${summary.count}`, pct: 100, color: "var(--ink)", accent: "var(--brand)", icon: ICON.car,
       },
       {
         label: "My Gross Profit", value: formatMoney(summary.gross),
         note: `my share of ${formatMoney(summary.profit)} total profit`,
         pill: `${pct(summary.gross, summary.profit)}%`, tone: summary.gross < 0 ? "bad" : "good",
         pct: pct(summary.gross, summary.profit),
-        color: summary.gross < 0 ? "#a8483c" : "#2f7d78", accent: "#4fa39c", icon: ICON.bars,
+        color: summary.gross < 0 ? "var(--bad)" : "var(--brand)", accent: "var(--brand-2)", icon: ICON.bars,
       },
       {
         label: "Investor, CC & Misc", value: formatMoney(summary.deductions),
         note: "taken off before net",
         pill: `${pct(summary.deductions, summary.gross)}%`, tone: "warn",
         pct: pct(summary.deductions, summary.gross),
-        color: "#a5762a", accent: "#c99a2e", icon: ICON.user,
+        color: "var(--warn)", accent: "var(--accent)", icon: ICON.user,
       },
       // **The figure that decides whether the money can be spent.** The net
       // profit ever earned and what is left in the account are different
@@ -261,7 +261,7 @@ export function CarSaleView() {
         note: spentFromAccount > 0 ? `${formatMoney(spentFromAccount)} already paid out` : "nothing paid out of it yet",
         pill: "In hand", tone: accountBalance > 0 ? "good" : "warn",
         pct: summary.net ? pct(accountBalance, summary.net) : 0,
-        color: accountBalance < 0 ? "#a8483c" : "#2f7d78", accent: "#4fa39c", icon: ICON.wallet,
+        color: accountBalance < 0 ? "var(--bad)" : "var(--brand)", accent: "var(--brand-2)", icon: ICON.wallet,
       },
     ];
   }, [summary, accountBalance, spentFromAccount]);
@@ -444,7 +444,7 @@ export function CarSaleView() {
       </ExpenseHero>
 
       {banner && (
-        <p role="status" style={{ borderRadius: 12, background: banner.ok ? "#e8f5f3" : "#fdeeec", border: `1px solid ${banner.ok ? "#bfe0dc" : "#f0c4bd"}`, padding: "11px 14px", fontSize: 12.5, fontWeight: 600, color: banner.ok ? X.deep : "#a33a29" }}>
+        <p role="status" style={{ borderRadius: 12, background: banner.ok ? "var(--brand-wash)" : "var(--bad-wash)", border: `1px solid ${banner.ok ? "var(--brand-edge)" : "var(--bad-edge)"}`, padding: "11px 14px", fontSize: 12.5, fontWeight: 600, color: banner.ok ? X.deep : "var(--bad)" }}>
           {banner.text}
         </p>
       )}
@@ -543,7 +543,7 @@ export function CarSaleView() {
                     </div>
                   ) : (
                     openedCar.partners.map((partner, index) => (
-                      <div key={index} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "11px 16px", borderTop: index === 0 ? undefined : `1px solid ${X.rowLine}`, background: partner.mine ? "#f6faf9" : undefined }}>
+                      <div key={index} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "11px 16px", borderTop: index === 0 ? undefined : `1px solid ${X.rowLine}`, background: partner.mine ? "var(--paper)" : undefined }}>
                         <div style={{ minWidth: 0 }}>
                           <div style={{ fontSize: 13, fontWeight: partner.mine ? 800 : 700, color: partner.mine ? X.deep : X.ink }}>
                             {partner.name ?? "Unnamed"}{partner.mine ? " · me" : ""}
@@ -553,7 +553,7 @@ export function CarSaleView() {
                             {partner.basis === "AMOUNT" ? " · typed in rupees" : ""}
                           </div>
                         </div>
-                        <span style={{ fontSize: 13.5, fontWeight: 800, color: partner.amount < 0 ? "#a8483c" : X.ink, fontVariantNumeric: "tabular-nums" }}>
+                        <span style={{ fontSize: 13.5, fontWeight: 800, color: partner.amount < 0 ? "var(--bad)" : X.ink, fontVariantNumeric: "tabular-nums" }}>
                           {formatMoney(partner.amount)}
                         </span>
                       </div>
@@ -568,14 +568,14 @@ export function CarSaleView() {
                     .filter(([, amount]) => amount !== 0)
                     .map(([label, amount]) => (
                       <div key={label} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "11px 16px", borderTop: `1px solid ${X.rowLine}` }}>
-                        <div style={{ fontSize: 13, fontWeight: 700, color: "#a5762a" }}>{label}</div>
-                        <span style={{ fontSize: 13.5, fontWeight: 800, color: "#a5762a", fontVariantNumeric: "tabular-nums" }}>
+                        <div style={{ fontSize: 13, fontWeight: 700, color: "var(--warn)" }}>{label}</div>
+                        <span style={{ fontSize: 13.5, fontWeight: 800, color: "var(--warn)", fontVariantNumeric: "tabular-nums" }}>
                           − {formatMoney(amount)}
                         </span>
                       </div>
                     ))}
 
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "12px 16px", borderTop: `1px solid ${X.rowLine}`, background: "#f6faf9" }}>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "12px 16px", borderTop: `1px solid ${X.rowLine}`, background: "var(--paper)" }}>
                     <div style={{ minWidth: 0 }}>
                       <div style={{ fontSize: 13, fontWeight: 800, color: X.deep }}>Net profit</div>
                       <div style={{ fontSize: 11, fontWeight: 500, color: X.faint, marginTop: 2 }}>
@@ -585,7 +585,7 @@ export function CarSaleView() {
                         {openedCar.netProfit < 0 ? "taken out of Car Sale" : "banked into Car Sale"}
                       </div>
                     </div>
-                    <span style={{ fontSize: 15, fontWeight: 800, color: openedCar.netProfit < 0 ? "#a8483c" : X.deep, fontVariantNumeric: "tabular-nums" }}>
+                    <span style={{ fontSize: 15, fontWeight: 800, color: openedCar.netProfit < 0 ? "var(--bad)" : X.deep, fontVariantNumeric: "tabular-nums" }}>
                       {formatMoney(openedCar.netProfit)}
                     </span>
                   </div>
@@ -631,7 +631,7 @@ export function CarSaleView() {
               <button type="button" onClick={() => setDeleting(null)}
                 style={{ borderRadius: 10, border: `1px solid ${X.line}`, background: "#fff", color: X.muted, padding: "10px 16px", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>Keep it</button>
               <button type="button" disabled={busyId === deleting.car.id || deleting.shortBy > 0} onClick={() => void confirmDelete()}
-                style={{ borderRadius: 10, border: "none", background: "#a8483c", color: "#fff", padding: "10px 20px", fontSize: 13.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: busyId === deleting.car.id || deleting.shortBy > 0 ? 0.5 : 1 }}>
+                style={{ borderRadius: 10, border: "none", background: "var(--bad)", color: "#fff", padding: "10px 20px", fontSize: 13.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: busyId === deleting.car.id || deleting.shortBy > 0 ? 0.5 : 1 }}>
                 {busyId === deleting.car.id ? "Deleting…" : "Delete"}
               </button>
             </div>
@@ -640,13 +640,13 @@ export function CarSaleView() {
             <strong style={{ color: X.ink }}>{deleting.car.carName}</strong> · sold {formatMoney(deleting.car.salePrice)} · {deleting.car.dayKey}
           </p>
           {deleting.shortBy > 0 ? (
-            <p style={{ marginTop: 10, borderRadius: 10, background: "#fdeeec", border: "1px solid #f0c4bd", padding: "11px 13px", fontSize: 12.5, fontWeight: 600, color: "#a33a29", lineHeight: 1.6 }}>
+            <p style={{ marginTop: 10, borderRadius: 10, background: "var(--bad-wash)", border: "1px solid var(--bad-edge)", padding: "11px 13px", fontSize: 12.5, fontWeight: 600, color: "var(--bad)", lineHeight: 1.6 }}>
               This cannot be deleted. It put {formatMoney(deleting.car.netProfit)} into Car Sale and the account now holds{" "}
               {formatMoney(deleting.balance)} — {formatMoney(deleting.shortBy)} of it has been spent on something else.
               Remove those payments first, or edit the car rather than deleting it.
             </p>
           ) : (
-            <p style={{ marginTop: 10, borderRadius: 10, background: "#fdf5e6", border: "1px solid #ecdcae", padding: "11px 13px", fontSize: 12.5, fontWeight: 600, color: "#8a6321", lineHeight: 1.6 }}>
+            <p style={{ marginTop: 10, borderRadius: 10, background: "var(--warn-wash)", border: "1px solid var(--accent-edge)", padding: "11px 13px", fontSize: 12.5, fontWeight: 600, color: "var(--accent-ink)", lineHeight: 1.6 }}>
               {formatMoney(deleting.car.netProfit)} comes back out of Car Sale, leaving{" "}
               {formatMoney(deleting.balance - deleting.car.netProfit)}. This cannot be undone.
             </p>
@@ -867,14 +867,14 @@ function CarForm({ car, getIdToken, onClose, onSaved }: {
             a slice of, so it sits above them rather than under. */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "12px 16px", borderTop: `1px solid ${X.rowLine}`, background: X.tint }}>
           <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: 13, fontWeight: 800, color: split.totalProfit < 0 ? "#a8483c" : X.deep }}>
+            <div style={{ fontSize: 13, fontWeight: 800, color: split.totalProfit < 0 ? "var(--bad)" : X.deep }}>
               {split.totalProfit < 0 ? "Total loss on the car" : "Total profit on the car"}
             </div>
             <div style={{ fontSize: 11, fontWeight: 500, color: X.faint, marginTop: 2 }}>
               {formatMoney(split.salePrice)} sold − {formatMoney(split.purchaseCost)} cost
             </div>
           </div>
-          <span style={{ fontSize: 16, fontWeight: 800, color: split.totalProfit < 0 ? "#a8483c" : X.deep, fontVariantNumeric: "tabular-nums" }}>
+          <span style={{ fontSize: 16, fontWeight: 800, color: split.totalProfit < 0 ? "var(--bad)" : X.deep, fontVariantNumeric: "tabular-nums" }}>
             {formatMoney(split.totalProfit)}
           </span>
         </div>
@@ -917,7 +917,7 @@ function CarForm({ car, getIdToken, onClose, onSaved }: {
               <L label="This is me">
                 <button type="button" onClick={() => pickMine(index)}
                   aria-pressed={row.mine}
-                  style={{ ...field, cursor: "pointer", display: "flex", alignItems: "center", gap: 7, justifyContent: "center", background: row.mine ? "#e8f5f3" : "#fff", color: row.mine ? X.deep : X.faint, fontWeight: 700, borderColor: row.mine ? "#bfe0dc" : undefined }}>
+                  style={{ ...field, cursor: "pointer", display: "flex", alignItems: "center", gap: 7, justifyContent: "center", background: row.mine ? "var(--brand-wash)" : "#fff", color: row.mine ? X.deep : X.faint, fontWeight: 700, borderColor: row.mine ? "var(--brand-edge)" : undefined }}>
                   <span aria-hidden style={{ width: 13, height: 13, borderRadius: "50%", border: `2px solid ${row.mine ? X.deep : X.line}`, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
                     {row.mine && <span style={{ width: 5, height: 5, borderRadius: "50%", background: X.deep }} />}
                   </span>
@@ -928,7 +928,7 @@ function CarForm({ car, getIdToken, onClose, onSaved }: {
                 onClick={() => setPartners((rows) => (rows.length === 1
                   ? [{ name: "", percent: "", amount: "", basis: "PERCENT", mine: true }]
                   : rows.filter((_, i) => i !== index).map((r, i, list) => (list.some((x) => x.mine) ? r : { ...r, mine: i === 0 }))))}
-                style={{ height: 40, borderRadius: 10, border: `1px solid ${X.line}`, background: "#fff", color: "#a8483c", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gridColumn: isMobile ? "1 / -1" : undefined }}>
+                style={{ height: 40, borderRadius: 10, border: `1px solid ${X.line}`, background: "#fff", color: "var(--bad)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gridColumn: isMobile ? "1 / -1" : undefined }}>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={ICON.trash} /></svg>
               </button>
             </div>
@@ -943,7 +943,7 @@ function CarForm({ car, getIdToken, onClose, onSaved }: {
 
         {/* What nobody has been given yet. Shown rather than enforced — a car
             can legitimately be part-shared — but never hidden. */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "12px 16px", borderTop: `1px solid ${X.rowLine}`, background: "#f6faf9" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "12px 16px", borderTop: `1px solid ${X.rowLine}`, background: "var(--paper)" }}>
           <div style={{ minWidth: 0 }}>
             <div style={{ fontSize: 13, fontWeight: 800, color: X.deep }}>My gross profit</div>
             <div style={{ fontSize: 11, fontWeight: 500, color: X.faint, marginTop: 2 }}>
@@ -951,7 +951,7 @@ function CarForm({ car, getIdToken, onClose, onSaved }: {
               {split.unallocated !== 0 ? ` · ${formatMoney(split.unallocated)} not shared out` : ""}
             </div>
           </div>
-          <span style={{ fontSize: 16, fontWeight: 800, color: split.grossProfit < 0 ? "#a8483c" : X.deep, fontVariantNumeric: "tabular-nums" }}>
+          <span style={{ fontSize: 16, fontWeight: 800, color: split.grossProfit < 0 ? "var(--bad)" : X.deep, fontVariantNumeric: "tabular-nums" }}>
             {formatMoney(split.grossProfit)}
           </span>
         </div>
@@ -974,14 +974,14 @@ function CarForm({ car, getIdToken, onClose, onSaved }: {
           </L>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "12px 16px", borderTop: `1px solid ${X.rowLine}`, background: "#f6faf9" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "12px 16px", borderTop: `1px solid ${X.rowLine}`, background: "var(--paper)" }}>
           <div style={{ minWidth: 0 }}>
             <div style={{ fontSize: 13, fontWeight: 800, color: X.deep }}>Net profit</div>
             <div style={{ fontSize: 11, fontWeight: 500, color: X.faint, marginTop: 2 }}>
               {split.netProfit < 0 ? "comes out of" : "goes into"} the Car Sale account, ready to spend from
             </div>
           </div>
-          <span style={{ fontSize: 17, fontWeight: 800, color: split.netProfit < 0 ? "#a8483c" : X.deep, fontVariantNumeric: "tabular-nums" }}>
+          <span style={{ fontSize: 17, fontWeight: 800, color: split.netProfit < 0 ? "var(--bad)" : X.deep, fontVariantNumeric: "tabular-nums" }}>
             {formatMoney(split.netProfit)}
           </span>
         </div>
@@ -1010,11 +1010,11 @@ function CarForm({ car, getIdToken, onClose, onSaved }: {
       </div>
 
       {split.errors.length > 0 && (
-        <p role="alert" style={{ borderRadius: 10, border: "1px solid #f0c4bd", background: "#fdeeec", padding: "10px 12px", fontSize: 12.5, fontWeight: 600, color: "#a33a29" }}>
+        <p role="alert" style={{ borderRadius: 10, border: "1px solid var(--bad-edge)", background: "var(--bad-wash)", padding: "10px 12px", fontSize: 12.5, fontWeight: 600, color: "var(--bad)" }}>
           {split.errors[0]}
         </p>
       )}
-      {error && <p role="alert" style={{ color: "#a33a29", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
+      {error && <p role="alert" style={{ color: "var(--bad)", fontSize: 12.5, fontWeight: 600 }}>{error}</p>}
     </OverlayPanel>
   );
 }

@@ -227,7 +227,7 @@ export function WhatsAppMonitor() {
             <Smartphone size={18} />
           </button>
         </div>
-        <div style={{ fontSize: 12.5, color: '#e8f5f3', marginTop: 6 }}>
+        <div style={{ fontSize: 12.5, color: 'var(--brand-wash)', marginTop: 6 }}>
           {numbers.length} {numbers.length === 1 ? 'number' : 'numbers'} · {conversations.length}
           {full ? '+' : ''} chats · {awaitingCount} awaiting a reply
         </div>
