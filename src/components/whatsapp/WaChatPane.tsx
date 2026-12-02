@@ -80,8 +80,8 @@ export function ChatPane({
   onBack: () => void;
 }) {
   const { messages, loading, hasOlder, loadingOlder, loadOlder } = useWaThread(conversation.id);
-  // Open beside the chat on a wide screen; on a phone or a narrow laptop it is asked for.
-  const [infoOpen, setInfoOpen] = useState(() => !isMobile && typeof window !== 'undefined' && window.innerWidth >= 1280);
+  // Closed until the info button is pressed.
+  const [infoOpen, setInfoOpen] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
   const atBottom = useRef(true);
   const lastCount = useRef(0);
@@ -311,6 +311,7 @@ function Bubble({ m }: { m: WaMessage }) {
         ) : !shown ? (
           <span style={{ fontStyle: 'italic', color: W.muted }}>
             {m.type === 'unsupported' && m.unsupportedType ? typeLabel(m.unsupportedType) : typeLabel(m.type)}
+            {m.errorText ? <span style={{ display: 'block', fontSize: 12, fontStyle: 'normal' }}>{m.errorText}</span> : null}
           </span>
         ) : null}
 

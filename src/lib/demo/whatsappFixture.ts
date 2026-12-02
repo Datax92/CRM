@@ -22,7 +22,7 @@ const msg = (conversationId: string, id: string, minutesAgo: number, direction: 
   id, conversationId, direction, source: direction === 'in' ? 'customer' : 'business_app', type: 'text', text,
   editedText: null, revoked: false, viewOnce: false, media: null, saved: false, mediaError: null,
   status: direction === 'out' ? 'read' : null, timestamp: now - minutesAgo * MIN, sortKey: `${conversationId}~${minutesAgo}~${id}`,
-  originalId: null, phoneNumberId: conversationId.split('_')[0], unsupportedType: null, ...extra,
+  originalId: null, phoneNumberId: conversationId.split('_')[0], unsupportedType: null, errorText: null, ...extra,
 });
 
 export const DEMO_WA_MESSAGES: WaMessage[] = [

@@ -411,7 +411,7 @@ export const TYPE_LABEL: Record<string, string> = {
   image: 'Photo', video: 'Video', audio: 'Voice message', voice: 'Voice message',
   document: 'Document', sticker: 'Sticker', location: 'Location', contacts: 'Contact card',
   reaction: 'Reaction', interactive: 'Reply', button: 'Button reply',
-  unsupported: 'Unsupported message', media_placeholder: 'Photo or file from chat history',
+  unsupported: 'Unsupported message', errors: 'A message WhatsApp could not copy', media_placeholder: 'Photo or file from chat history',
   edit: 'Edited a message', revoke: 'Deleted a message', view_once: 'View-once message',
   poll: 'Poll', poll_creation: 'Poll', poll_update: 'Poll vote', pin: 'Pinned a message',
   group_invite: 'Group invite', gif: 'GIF', order: 'Order', template: 'Template message',

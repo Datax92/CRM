@@ -68,6 +68,8 @@ export interface WaMessage {
   originalId: string | null;
   phoneNumberId: string | null;
   unsupportedType: string | null;
+  /** Meta's reason, when it could not copy the message. */
+  errorText: string | null;
 }
 
 type Raw = Record<string, unknown>;
@@ -123,6 +125,7 @@ export function readMessage(id: string, d: Raw): WaMessage {
     originalId: d.originalId ? s(d.originalId) : null,
     phoneNumberId: d.phoneNumberId ? s(d.phoneNumberId) : null,
     unsupportedType: d.unsupportedType ? s(d.unsupportedType) : null,
+    errorText: readError(d.errors),
   };
 }
 
@@ -312,4 +315,10 @@ export function useWaThread(conversationId: string | null) {
 
 export function byTime(a: WaMessage, b: WaMessage): number {
   return a.timestamp - b.timestamp || (a.sortKey < b.sortKey ? -1 : a.sortKey > b.sortKey ? 1 : 0);
+}
+
+function readError(v: unknown): string | null {
+  const e = Array.isArray(v) ? (v[0] as { details?: unknown; title?: unknown } | undefined) : undefined;
+  const t = e ? String(e.details || e.title || '') : '';
+  return t || null;
 }
