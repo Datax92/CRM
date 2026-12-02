@@ -143,11 +143,6 @@ export function WaNumbersModal({ numbers, chatCounts, onClose }: { numbers: WaNu
 
         <section>
           <h3 style={sectionTitle}>Connect a number</h3>
-          <p style={{ fontSize: 13, color: W.muted, marginBottom: 10, lineHeight: 1.5 }}>
-            The number must use the <b>WhatsApp Business app</b> and already be linked to Meta&apos;s Cloud API (Coexistence — through Make, or
-            Meta&apos;s signup, where the employee scans a QR code in their app). Paste its WhatsApp account id (WABA id) from Meta Business
-            Settings → Accounts → WhatsApp accounts.
-          </p>
           <form onSubmit={connect} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <input value={wabaId} onChange={(e) => setWabaId(e.target.value)} placeholder="WhatsApp account id, e.g. 106227469025089" inputMode="numeric" style={input} />
             <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="Whose number? e.g. Sana (Sales)" style={input} />
