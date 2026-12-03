@@ -4,10 +4,9 @@
  * The phone frame: a full-height column whose only scrolling region is the
  * page body, with the tab bar pinned beneath it.
  *
- * `100dvh` rather than `100vh` — on mobile Safari and Chrome `vh` is the
- * *largest* viewport, so a `100vh` column sits partly behind the URL bar and
- * the tab bar ends up off-screen until the user scrolls. `dvh` tracks the
- * visible height. A `vh` fallback is declared first for anything older.
+ * Pinned with `position: fixed; inset: 0` rather than sized with `100dvh`:
+ * iPhone Safari scrolls the page behind a viewport-tall column (it ignores
+ * `overflow: hidden` on the body), so a swipe moved the browser, not the CRM.
  *
  * Each page supplies its own teal header, because the two designs have
  * different ones (greeting + attendance strip vs. title + search). The shell
@@ -20,12 +19,13 @@
  * not open a second listener for that.
  */
 
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { M } from "./mobileChrome";
 import { MobileTabBar, type CentreAction } from "./MobileTabBar";
 import { MobileSubHeader } from "./MobileSubHeader";
 import { useAuth } from "@/context/AuthContext";
+import { IS_DEMO } from "@/lib/demo/store";
 import { activeItem, navFor } from "@/lib/navigation";
 
 const CentreContext = createContext<((action: CentreAction) => void) | null>(null);
@@ -44,7 +44,14 @@ const MOBILE_KEYFRAMES = `
 /* 100vh is the *largest* viewport on mobile browsers, so a vh-tall column
    hides its footer behind the URL bar. dvh tracks the visible height; the vh
    line stays as the fallback for anything that does not know dvh. */
-.mob-shell { height: 100vh; height: 100dvh; }
+/* Pinned to the viewport rather than sized to it. iPhone Safari ignores
+   overflow: hidden on the page, so a column merely as tall as the screen
+   still left a page underneath, and a swipe moved that page (and the URL bar)
+   instead of the CRM's own scroll area. Fixed + inset leaves no page to scroll;
+   the screen's single scrolling region is the only thing a finger can move.
+   manipulation drops the double-tap-to-zoom wait, so taps land at once. */
+.mob-shell { position: fixed; left: 0; right: 0; bottom: 0; top: var(--mob-top, 0px); touch-action: manipulation; }
+html:has(.mob-shell), html:has(.mob-shell) body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 @media (prefers-reduced-motion: reduce) {
   .mob-rise, .mob-sheet, .mob-fade, .mob-slide-in { animation: none !important; }
   .mob-press { transition: none !important; }
@@ -160,6 +167,8 @@ export function MobileShell({ role, children }: { role: string | undefined; chil
       <div
         className="mob-shell"
         style={{
+          // The demo build's amber banner stays visible above the pinned shell.
+          ...(IS_DEMO ? ({ "--mob-top": "29px" } as CSSProperties) : null),
           display: "flex",
           flexDirection: "column",
           background: M.page,
